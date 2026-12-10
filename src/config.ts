@@ -14,4 +14,4 @@ export const owner = {
 };
 
 /** Date shown as "Last updated" on the privacy policy. ISO format. */
-export const policiesUpdated = '2026-10-14';
+export const policiesUpdated = '2026-12-10';

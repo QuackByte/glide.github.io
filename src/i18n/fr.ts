@@ -8,8 +8,16 @@ export const fr: Messages = {
   },
   header: {
     mainNav: 'Principal',
-    download: 'Télécharger',
-    platforms: 'Mac et Windows',
+    sections: {
+      glide: "Glide",
+      new: "Barre supérieure",
+      tiling: "Mosaïque",
+      keys: "Raccourcis",
+      download: "Télécharger",
+      platforms: "Mac et Windows",
+    },
+    jump: "Appuyez sur 1 à 6 pour venir ici",
+    darkTheme: "Thème sombre",
     source: 'Code source',
     // Label of the language picker; the language names themselves are never translated.
     language: 'Langue',
@@ -29,6 +37,7 @@ export const fr: Messages = {
       lede: 'Glide place chaque fenêtre dans une colonne sur une bande horizontale sans fin et vous fait passer de l’une à l’autre au clavier ou au trackpad. Ou passez un bureau en mosaïque pour que toutes les fenêtres tiennent à l’écran. Pour Mac et Windows.',
       download: 'Télécharger gratuitement',
       meta: 'Open source, licence MIT. Défile dans l’esprit de niri et PaperWM, se met en mosaïque en spirale comme une disposition dwindle.',
+      badge: "Nouveau sur Windows : une barre sur chaque écran",
     },
     how: {
       title: 'Comment ça marche',
@@ -73,6 +82,53 @@ export const fr: Messages = {
         },
       ],
     },
+    fresh: {
+      eyebrow: "Nouveau sur Windows",
+      title: "Une barre sur chaque écran",
+      lede: "Glide pour Windows a désormais sa propre barre supérieure : où vous êtes à gauche, l’app au premier plan au milieu, et ce que vous voulez garder à l’œil à droite. Survolez n’importe quel élément pour en savoir plus.",
+      setupHtml: "Activez-la dans Paramètres › Barre supérieure, ou avec <kbd>{winBar}</kbd>. Choisissez les éléments et leur ordre, la position, la taille et les couleurs de la barre, et les écrans qui en ont une. Les fenêtres se placent à côté, et elle s’efface devant les apps en plein écran.",
+      mac: "Bientôt dans Glide pour Mac",
+      callouts: [
+        {
+          title: "Où vous êtes",
+          body: "Vos bureaux, une carte des colonnes avec celles à l’écran allumées, les icônes des fenêtres et la disposition. Cliquez sur l’un d’eux pour y aller.",
+        },
+        {
+          title: "L’app au premier plan",
+          body: "Sous le nom que lui donne Windows : « Terminal », pas « Windows Terminal Host ».",
+        },
+        {
+          title: "Ce que vous choisissez",
+          body: "La musique en cours, l’utilisation de Claude, le processeur, la mémoire, le GPU, le disque, le réseau, le Bluetooth, le volume, la batterie, le micro et la caméra, votre prochain évènement et l’horloge.",
+        },
+      ],
+      items: [
+        {
+          title: "Vos limites Claude",
+          bodyHtml: "Avec Claude Code connecté sur votre PC, deux petites barres montrent la part utilisée de vos limites sur 5 heures et hebdomadaire. Survolez-les pour savoir quand chacune se réinitialise, et les tokens du jour.",
+        },
+        {
+          title: "Votre prochaine réunion",
+          bodyHtml: "L’évènement en cours ou à venir, depuis les comptes de Windows ou n’importe quel lien d’agenda que vous collez, avec le temps restant avant qu’il commence. Cliquez pour rejoindre. La carte de l’horloge affiche le mois.",
+        },
+        {
+          title: "Micro, caméra, Bluetooth",
+          bodyHtml: "Une icône ambre tant qu’une app utilise le micro ou la caméra, avec le nom de l’app. Les appareils Bluetooth affichent leur batterie et passent en ambre quand l’un d’eux est presque vide.",
+        },
+        {
+          title: "Quelle app travaille",
+          bodyHtml: "Survolez le processeur ou la mémoire pour voir les apps les plus gourmandes, avec des barres. Cliquez sur un chiffre pour ouvrir le Gestionnaire des tâches, les Paramètres ou l’agenda.",
+        },
+        {
+          title: "Réinitialiser sans quitter",
+          bodyHtml: "<kbd>{winReset}</kbd>, ou Réinitialiser Glide dans le menu de la zone de notification, remet chaque fenêtre en place et relance les raccourcis, pour quand quelque chose ne va pas.",
+        },
+        {
+          title: "Rechercher dans les paramètres",
+          bodyHtml: "Le champ de recherche des Paramètres trouve n’importe quel réglage sur n’importe quelle page, dans chacune des huit langues de Glide.",
+        },
+      ],
+    },
     keyboard: {
       title: 'Conçu pour le clavier',
       points: [
@@ -90,6 +146,23 @@ export const fr: Messages = {
           bodyHtml: 'Désactivez Glide ou quittez-le, et chaque fenêtre revient à l’écran. Si Glide plante, un chien de garde fait de même.',
         },
       ],
+      sheet: {
+        caption: "Les raccourcis par défaut. Modifiez-les dans les Paramètres.",
+        action: "Action",
+        notYet: "Pas encore",
+        actions: {
+          focus: "Activer la colonne d’à côté",
+          move: "Déplacer la colonne",
+          workspace: "Aller au bureau 1 à 9",
+          send: "Envoyer la fenêtre vers un bureau",
+          width: "Changer la largeur : ⅓, ½, ⅔",
+          tiled: "Passer du défilement à la mosaïque",
+          zoom: "Pleine largeur, ou plein écran en mosaïque",
+          overview: "Vue d’ensemble de tous les bureaux",
+          bar: "Afficher ou masquer la barre supérieure",
+          cheat: "Tous les raccourcis sur une page",
+        },
+      },
     },
     downloadTitle: 'Télécharger',
     platformsTitle: 'Mac et Windows',
@@ -107,23 +180,63 @@ export const fr: Messages = {
             'Ouvrez un ticket dans le dépôt de votre plateforme : <a href="{macIssues}">Mac</a> ou <a href="{windowsIssues}">Windows</a>.',
         },
         {
-          title: 'Rien ne quitte votre ordinateur',
+          title: "Ni compte, ni pistage",
           bodyHtml:
-            'Ni compte, ni statistiques, ni suivi. Glide demande seulement à GitHub s’il existe une version plus récente. <a href="{privacy}">Politique de confidentialité</a>',
+            "Glide demande à GitHub s’il existe une nouvelle version, et les éléments de la barre supérieure que vous activez ne parlent qu’à leur propre service, comme Anthropic pour l’utilisation de Claude. Rien ne nous parvient. <a href=\"{privacy}\">Politique de confidentialité</a>",
         },
       ],
     },
   },
 
   strip: {
-    label: 'Des colonnes de fenêtres sur une bande horizontale qui défile sous l’écran',
+    label: "Un bureau avec Glide : des colonnes de fenêtres sur une bande horizontale. Utilisez les flèches gauche et droite pour déplacer le focus, avec Maj pour déplacer la fenêtre.",
     swipe: 'ou balayez avec trois doigts',
+    tryHtml: "Essayez ici : <kbd>←</kbd> <kbd>→</kbd> pour glisser, et ajoutez <kbd>Maj</kbd> pour emmener la fenêtre.",
+    prev: "Activer la fenêtre de gauche",
+    next: "Activer la fenêtre de droite",
+    apps: {
+      terminal: "Terminal",
+      editor: "Éditeur",
+      notes: "Notes",
+      music: "Musique",
+      browser: "Navigateur",
+      chat: "Messages",
+      mail: "Mail",
+    },
   },
 
   tiled: {
     label: "Des fenêtres qui se placent en spirale : chaque nouvelle fenêtre coupe la dernière tuile en deux",
     toggle: "défilement ⇄ mosaïque",
     columns: "2 ou 3 colonnes",
+  },
+
+  bar: {
+    label: "La barre supérieure de Glide : bureaux, carte des colonnes, app au premier plan, musique en cours, utilisation de Claude, processeur, mémoire, réseau, micro utilisé, Bluetooth, prochain évènement et horloge",
+    playing: "Piano pour jour de pluie",
+    event: "Revue de design",
+    eventIn: "dans 12 min",
+    laterToday: "Plus tard aujourd'hui",
+    openCalendar: "Cliquez pour ouvrir le calendrier.",
+    claudePlan: "Forfait Claude Max",
+    fiveHour: "Limite sur 5 heures",
+    weekly: "Limite hebdomadaire",
+    used5h: "42 % utilisé",
+    usedWeek: "18 % utilisé",
+    resets5h: "Réinitialisé dans 2 h 10 min · 12:00",
+    resetsWeek: "Réinitialisé dans 3 j 23 h · lun. 9:00",
+    todayInClaude: "Aujourd’hui dans Claude Code",
+    tokensInOut: "1,2M jetons en entrée, 310k en sortie",
+    sessions: "6 sessions",
+    busiest: "Ceux qui en utilisent le plus :",
+    openTaskManager: "Cliquez pour ouvrir le Gestionnaire des tâches.",
+    micInUse: "Micro utilisé par Navigateur",
+    headphones: "Casque",
+    openBluetooth: "Cliquez pour ouvrir les paramètres Bluetooth.",
+    today: "Aujourd'hui",
+    tomorrow: "Demain",
+    todayEvents: ["Revue de design", "Déjeuner d’équipe"],
+    tomorrowEvents: ["Planification de la version"],
   },
 
   downloads: {
@@ -142,6 +255,7 @@ export const fr: Messages = {
     caption:
       'Glide pour Mac et Glide pour Windows partagent le même moteur et les mêmes raccourcis ({macMod} sur Mac, {winKey} sur Windows). Voici ce que fait chacun aujourd’hui.',
     feature: 'Fonctionnalité',
+    onlyDiff: "Seulement les différences",
     status: {
       yes: 'Oui',
       partial: 'En partie',
@@ -157,6 +271,7 @@ export const fr: Messages = {
       input: 'Saisie',
       appearance: 'Apparence',
       behavior: 'Comportement',
+      topBar: "Barre supérieure",
     },
     names: {
       columns: 'Des colonnes sur une bande horizontale sans fin',
@@ -177,6 +292,7 @@ export const fr: Messages = {
       overview: 'Vue d’ensemble de tous les bureaux, filtrable en saisissant du texte',
       livePreviews: 'Aperçus en direct des fenêtres dans la vue d’ensemble',
       shortcuts: 'Un raccourci pour chaque action, tous modifiables',
+      cheatSheet: "Tous les raccourcis sur une page",
       clashWarnings: 'Alertes en cas de conflit de raccourcis',
       swipe: 'Balayage à trois doigts le long de la bande',
       mouseWheel: 'Molette de la souris le long de la bande',
@@ -192,6 +308,16 @@ export const fr: Messages = {
       startAtLogin: 'Lancement à l’ouverture de session',
       autoUpdates: 'Mises à jour automatiques',
       runAsAdmin: 'Gestion des apps exécutées en tant qu’administrateur',
+      resetGlide: "Réinitialiser Glide sans quitter",
+      settingsSearch: "Rechercher dans les paramètres",
+      reportProblem: "Signaler un problème, avec le journal prêt à joindre",
+      languages: "En huit langues, nouveautés comprises",
+      topBar: "Une barre sur chaque écran : bureaux, carte des colonnes, app au premier plan",
+      barStats: "Processeur, mémoire, GPU, disque, réseau, volume et batterie, avec les apps les plus gourmandes",
+      barMedia: "La musique en cours, un clic pour mettre en pause",
+      barClaude: "Limites du forfait Claude et utilisation du jour",
+      barDevices: "Micro et caméra utilisés, appareils Bluetooth et leur batterie",
+      barCalendar: "Prochain évènement, et le mois sous l’horloge",
     },
     notes: {
       tiledLayout:
@@ -201,6 +327,7 @@ export const fr: Messages = {
       livePreviews: 'Sur Mac, avec l’autorisation d’enregistrement de l’écran ; sans elle, des icônes d’apps.',
       systemShortcuts: 'Sur Mac, les raccourcis ⌃⌥ de Glide n’entrent pas en conflit avec macOS.',
       runAsAdmin: 'Windows uniquement : redémarrez Glide en tant qu’administrateur.',
+      topBar: "Sur Mac, la barre des menus affiche les bureaux utilisés en attendant la barre.",
     },
   },
 
@@ -240,6 +367,11 @@ export const fr: Messages = {
         title: 'Autorisations sur Mac',
         body: 'Glide a besoin d’un accès à l’accessibilité pour lire la position des fenêtres, les déplacer, les redimensionner et leur donner le focus. L’enregistrement de l’écran est facultatif et ne sert qu’à afficher des aperçus de fenêtres dans la vue d’ensemble ; les images ne quittent jamais votre Mac.',
       },
+    },
+    topBar: {
+      title: "La barre supérieure sur Windows",
+      bodyHtml:
+        "Les éléments de la barre n’affichent que ce que vous activez. L’utilisation de Claude lit la connexion de Claude Code sur votre PC et ne l’envoie qu’à Anthropic, pour demander l’utilisation de votre forfait, selon la politique de confidentialité d’Anthropic ; Glide ne la renouvelle jamais, et les journaux de Claude Code, d’où viennent les tokens du jour, restent sur votre PC. Les liens d’agenda que vous collez sont téléchargés depuis leur propre adresse. Tout le reste (les agendas des comptes de Windows, la musique en cours, le Bluetooth, le micro et la caméra, le processeur et le reste) est lu depuis Windows et reste sur votre PC.",
     },
     website: {
       title: 'Ce site web',

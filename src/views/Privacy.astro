@@ -25,6 +25,8 @@ const fill = filler(lang, { date: formatDate(policiesUpdated, lang) });
     </ul>
     <h3>{t.apps.permissions.title}</h3>
     <p>{t.apps.permissions.body}</p>
+    <h3>{t.topBar.title}</h3>
+    <p set:html={fill(t.topBar.bodyHtml)} />
 
     <h2>{t.website.title}</h2>
     <p set:html={fill(t.website.bodyHtml)} />

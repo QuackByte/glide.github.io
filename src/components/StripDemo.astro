@@ -1,29 +1,143 @@
 ---
-import { messages, type Lang } from '../i18n';
+// A desktop with Glide on it: a strip of windows under a small top bar. It glides by itself
+// until the visitor takes over with ← → (Shift moves the window), a click or the buttons.
+import { messages, filler, type Lang } from '../i18n';
+import Window from './Window.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = messages[lang].strip;
-// Column widths as a share of the screen: ⅓, ½, ⅔ and friends.
-const columns = [
-  { width: 34 }, { width: 50, focus: true }, { width: 26, stack: true }, { width: 40 }, { width: 34 }, { width: 50 },
+const fill = filler(lang);
+
+type Kind = 'terminal' | 'editor' | 'notes' | 'music' | 'browser' | 'chat' | 'mail';
+// Widths as a share of the screen: ⅓, ½, ⅔ and friends.
+const columns: { width: number; windows: Kind[] }[] = [
+  { width: 33, windows: ['terminal'] },
+  { width: 50, windows: ['editor'] },
+  { width: 30, windows: ['notes', 'music'] },
+  { width: 50, windows: ['browser'] },
+  { width: 33, windows: ['chat'] },
+  { width: 40, windows: ['mail'] },
 ];
+const start = 1;
 ---
-<figure class="demo">
-  <div class="strip" role="img" aria-label={t.label}>
-    <div class="strip-track">
-      {columns.map((c) => (
-        <div class:list={['strip-col', { 'strip-col--stack': c.stack, 'is-focus': c.focus }]} style={`width: ${c.width}%`}>
-          {c.stack && <><i /><i /></>}
-        </div>
-      ))}
+<figure class="desk" data-desk data-start={start}>
+  <div class="desk-screen" tabindex="0" role="group" aria-label={t.label}>
+    <div class="mini-bar" aria-hidden="true">
+      <span class="mini-spaces"><b>1</b><b class="is-on">2</b><b>3</b></span>
+      <span class="mini-map">{columns.map(() => <i />)}</span>
+      <span class="mini-layout"><i /><i /><i /></span>
+      <span class="mini-app" data-desk-app>{t.apps[columns[start].windows[0]]}</span>
+      <span class="mini-end"><span class="mini-stat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/><path d="M6 1v2.5M10 1v2.5M6 12.5V15M10 12.5V15M1 6h2.5M1 10h2.5M12.5 6H15M12.5 10H15"/></svg>9%</span><span class="mini-clock">9:41</span></span>
     </div>
-    <div class="strip-rail"></div>
-    <div class="strip-thumb"></div>
+    <div class="desk-strip">
+      <div class="desk-track" data-desk-track>
+        {columns.map((c, i) => (
+          <div class="desk-col" data-col style={`--w:${c.width}`} data-focus={i === start ? '' : undefined}>
+            {c.windows.map((kind) => <Window kind={kind} title={t.apps[kind]} />)}
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="desk-rail" aria-hidden="true"><i data-desk-thumb></i></div>
   </div>
-  <figcaption class="strip-keys">
-    <span><kbd>⌃⌥←</kbd> <kbd>⌃⌥→</kbd> Mac</span>
-    <span><kbd>Win+←</kbd> <kbd>Win+→</kbd> Windows</span>
-    <span>{t.swipe}</span>
+  <figcaption class="desk-caption">
+    <span class="desk-keys">
+      <button type="button" class="key" data-desk-step="-1" aria-label={t.prev}>←</button>
+      <button type="button" class="key" data-desk-step="1" aria-label={t.next}>→</button>
+    </span>
+    <span set:html={fill(t.tryHtml)} />
   </figcaption>
 </figure>
+
+<script>
+  for (const desk of document.querySelectorAll<HTMLElement>('[data-desk]')) {
+    const screen = desk.querySelector<HTMLElement>('.desk-screen')!;
+    const track = desk.querySelector<HTMLElement>('[data-desk-track]')!;
+    const thumb = desk.querySelector<HTMLElement>('[data-desk-thumb]')!;
+    const app = desk.querySelector<HTMLElement>('[data-desk-app]')!;
+    const map = [...desk.querySelectorAll<HTMLElement>('.mini-map i')];
+    let cols = [...track.querySelectorAll<HTMLElement>('[data-col]')];
+    let focus = Number(desk.dataset.start ?? 0);
+    let offset = 0;
+    const gap = 1.6; // percent of the screen, as Glide's gap
+
+    // Glide scrolls just enough to show the focused column, never more.
+    const layout = () => {
+      let x = gap;
+      const lefts = cols.map((c) => { const left = x; x += Number(c.style.getPropertyValue('--w')) + gap; return left; });
+      const total = x;
+      const left = lefts[focus];
+      const right = left + Number(cols[focus].style.getPropertyValue('--w'));
+      if (left - gap < offset) offset = left - gap;
+      if (right + gap > offset + 100) offset = right + gap - 100;
+      offset = Math.max(0, Math.min(offset, total - 100));
+      cols.forEach((c, i) => {
+        c.style.left = `${lefts[i]}%`;
+        c.toggleAttribute('data-focus', i === focus);
+        const w = Number(c.style.getPropertyValue('--w'));
+        map[i]?.classList.toggle('is-lit', lefts[i] + w > offset && lefts[i] < offset + 100);
+        map[i]?.classList.toggle('is-focus', i === focus);
+      });
+      track.style.transform = `translateX(${-offset}%)`;
+      thumb.style.left = `${(offset / total) * 100}%`;
+      thumb.style.width = `${(100 / total) * 100}%`;
+      app.textContent = cols[focus].querySelector('.win-title')?.textContent ?? '';
+    };
+
+    const step = (dir: number, move = false) => {
+      const next = focus + dir;
+      if (next < 0 || next >= cols.length) return;
+      if (move) {
+        [cols[focus], cols[next]] = [cols[next], cols[focus]];
+      }
+      focus = next;
+      layout();
+    };
+
+    // Plays by itself, right then back, until the visitor does anything.
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let dir = 1;
+    let timer = 0;
+    let inView = false;
+    const stop = () => { clearInterval(timer); timer = 0; desk.classList.add('is-driven'); };
+    if (!reduce) {
+      timer = window.setInterval(() => {
+        if (!inView || document.hidden) return;
+        if (focus + dir < 0 || focus + dir >= cols.length) dir = -dir;
+        step(dir);
+      }, 2200);
+    }
+
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting && e.intersectionRatio > 0.4; }, { threshold: [0, 0.4, 1] }).observe(desk);
+
+    // ← → work while the demo is on screen (the page has no use for them); ↑ ↓ only when it
+    // has focus, so they still scroll the page otherwise.
+    document.addEventListener('keydown', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const el = event.target as HTMLElement;
+      if (el.closest('input, textarea, select, [contenteditable], summary')) return;
+      const focused = screen.contains(document.activeElement);
+      if (!focused && !inView) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        stop();
+        step(event.key === 'ArrowLeft' ? -1 : 1, event.shiftKey);
+      }
+    });
+    for (const button of desk.querySelectorAll<HTMLButtonElement>('[data-desk-step]')) {
+      button.addEventListener('click', () => { stop(); step(Number(button.dataset.deskStep)); });
+    }
+    track.addEventListener('click', (event) => {
+      const col = (event.target as HTMLElement).closest<HTMLElement>('[data-col]');
+      if (!col) return;
+      stop();
+      focus = cols.indexOf(col);
+      layout();
+    });
+
+    layout();
+    // No sliding in on load: start the transitions after the first layout.
+    requestAnimationFrame(() => desk.classList.add('is-ready'));
+  }
+</script>

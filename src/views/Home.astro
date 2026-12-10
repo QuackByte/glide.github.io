@@ -2,20 +2,40 @@
 import Base from '../layouts/Base.astro';
 import StripDemo from '../components/StripDemo.astro';
 import TiledDemo from '../components/TiledDemo.astro';
+import TopBarDemo from '../components/TopBarDemo.astro';
+import ShortcutSheet from '../components/ShortcutSheet.astro';
 import Downloads from '../components/Downloads.astro';
 import Parity from '../components/Parity.astro';
 import { repos, github } from '../config';
+import { sections, type SectionId } from '../data/sections';
 import { href, messages, filler, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = messages[lang].home;
 const fill = filler(lang);
+// The number each section has in the header, shown as its workspace.
+const n = (id: SectionId) => sections.indexOf(id) + 1;
+
+// Icons for the new top bar items, in the order of `fresh.items`.
+const icons = [
+  '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" stroke-width="2.2" stroke-linecap="round"/>',
+  '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  '<path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/>',
+  '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v3.5H8"/>',
+  '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
+];
 ---
 <Base lang={lang} route="home" title={t.title} description={t.description}>
-  <section class="hero">
-    <div>
-      <h1>{t.hero.title}</h1>
+  <section class="hero" id="glide" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <a class="badge" href={href('home', lang, '#new')}>
+        <span class="badge-tag">Windows</span>
+        <span>{t.hero.badge}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <h1 id="hero-title">{t.hero.title}</h1>
       <p class="lede">{t.hero.lede}</p>
       <div class="actions">
         <a class="button" href={href('home', lang, '#download')}>{t.hero.download}</a>
@@ -23,43 +43,60 @@ const fill = filler(lang);
       </div>
       <p class="meta">{t.hero.meta}</p>
     </div>
-    <StripDemo lang={lang} />
+    <div class="hero-demo">
+      <StripDemo lang={lang} />
+    </div>
+    <div class="how">
+      <h2 class="visually-hidden">{t.how.title}</h2>
+      <ol class="steps">
+        {t.how.steps.map((step) => (
+          <li>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   </section>
 
-  <section class="band" aria-labelledby="how">
-    <h2 id="how">{t.how.title}</h2>
-    <ol class="steps">
-      {t.how.steps.map((step) => (
+  <section class="band band--new" id="new" aria-labelledby="new-title">
+    <div class="band-head">
+      <p class="eyebrow"><span class="ws">{n('new')}</span>{t.fresh.eyebrow}<span class="soon">{t.fresh.mac}</span></p>
+      <h2 id="new-title">{t.fresh.title}</h2>
+      <p class="lede">{t.fresh.lede}</p>
+    </div>
+    <TopBarDemo lang={lang} />
+    <ol class="callouts">
+      {t.fresh.callouts.map((c) => (
         <li>
-          <h3>{step.title}</h3>
-          <p>{step.body}</p>
+          <h3>{c.title}</h3>
+          <p>{c.body}</p>
         </li>
       ))}
     </ol>
+    <ul class="cards">
+      {t.fresh.items.map((item, i) => (
+        <li class="card">
+          <svg class="card-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[i]} />
+          <h3>{item.title}</h3>
+          <p set:html={fill(item.bodyHtml)} />
+        </li>
+      ))}
+    </ul>
+    <p class="setup" set:html={fill(t.fresh.setupHtml)} />
   </section>
 
   <section class="band" id="tiling" aria-labelledby="tiling-title">
     <div class="tiling">
-      <TiledDemo lang={lang} />
-      <div>
+      <div class="tiling-copy">
+        <p class="eyebrow"><span class="ws">{n('tiling')}</span>{messages[lang].header.sections.tiling}</p>
         <h2 id="tiling-title">{t.tiling.title}</h2>
         <p class="lede">{t.tiling.lede}</p>
-        <div class="points points--two">
-          {t.tiling.points.map((point) => (
-            <div>
-              <h3>{point.title}</h3>
-              <p set:html={fill(point.bodyHtml)} />
-            </div>
-          ))}
-        </div>
       </div>
+      <TiledDemo lang={lang} />
     </div>
-  </section>
-
-  <section class="band" aria-labelledby="why">
-    <h2 id="why">{t.keyboard.title}</h2>
-    <div class="points">
-      {t.keyboard.points.map((point) => (
+    <div class="points points--four">
+      {t.tiling.points.map((point) => (
         <div>
           <h3>{point.title}</h3>
           <p set:html={fill(point.bodyHtml)} />
@@ -68,17 +105,37 @@ const fill = filler(lang);
     </div>
   </section>
 
+  <section class="band" id="keys" aria-labelledby="keys-title">
+    <div class="keys">
+      <div>
+        <p class="eyebrow"><span class="ws">{n('keys')}</span>{messages[lang].header.sections.keys}</p>
+        <h2 id="keys-title">{t.keyboard.title}</h2>
+        <div class="points points--stack">
+          {t.keyboard.points.map((point) => (
+            <div>
+              <h3>{point.title}</h3>
+              <p set:html={fill(point.bodyHtml)} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <ShortcutSheet lang={lang} />
+    </div>
+  </section>
+
   <section class="band" id="download" aria-labelledby="download-title">
+    <p class="eyebrow"><span class="ws">{n('download')}</span>{messages[lang].header.sections.download}</p>
     <h2 id="download-title">{t.downloadTitle}</h2>
     <Downloads lang={lang} />
   </section>
 
   <section class="band" id="platforms" aria-labelledby="platforms-title">
+    <p class="eyebrow"><span class="ws">{n('platforms')}</span>{messages[lang].header.sections.platforms}</p>
     <h2 id="platforms-title">{t.platformsTitle}</h2>
     <Parity lang={lang} />
   </section>
 
-  <section class="band" aria-labelledby="open">
+  <section class="band band--open" aria-labelledby="open">
     <h2 id="open">{t.open.title}</h2>
     <div class="points">
       {t.open.points.map((point) => (

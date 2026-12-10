@@ -8,8 +8,16 @@ export const ja: Messages = {
   },
   header: {
     mainNav: 'メイン',
-    download: 'ダウンロード',
-    platforms: 'MacとWindows',
+    sections: {
+      glide: "Glide",
+      new: "トップバー",
+      tiling: "タイル",
+      keys: "ショートカット",
+      download: "ダウンロード",
+      platforms: "MacとWindows",
+    },
+    jump: "1〜6キーでここへ移動",
+    darkTheme: "ダークテーマ",
     source: 'ソース',
     // Label of the language picker; the language names themselves are never translated.
     language: '言語',
@@ -29,6 +37,7 @@ export const ja: Messages = {
       lede: 'Glideは、すべてのウィンドウを果てしなく続く横長のストリップ上の列に並べ、キーボードやトラックパッドで行き来できるようにします。ワークスペースをタイル表示にして、すべてのウィンドウを画面に収めることもできます。MacとWindowsに対応。',
       download: '無料でダウンロード',
       meta: 'オープンソース、MITライセンス。スクロールはniriやPaperWM、らせん状のタイル表示はdwindleレイアウトのスタイルです。',
+      badge: "Windowsに新登場：モニターごとのバー",
     },
     how: {
       title: '仕組み',
@@ -73,6 +82,53 @@ export const ja: Messages = {
         },
       ],
     },
+    fresh: {
+      eyebrow: "Windowsに新登場",
+      title: "モニターごとにバーを",
+      lede: "Glide for Windowsに専用のトップバーが加わりました。左に今いる場所、中央に前面のアプリ、右には見ておきたいものを。どの項目もポインターを重ねると詳細が出ます。",
+      setupHtml: "「設定 › トップバー」か <kbd>{winBar}</kbd> でオンにできます。表示する項目とその順番、バーの位置・サイズ・色、どのモニターに表示するかを選べます。ウィンドウはバーの横にタイル配置され、全画面のアプリには道を譲ります。",
+      mac: "Glide for Macにも登場予定",
+      callouts: [
+        {
+          title: "今いる場所",
+          body: "ワークスペース、画面上の列が光る列のマップ、ウィンドウのアイコン、レイアウト。クリックするとそこへ移動します。",
+        },
+        {
+          title: "前面のアプリ",
+          body: "Windowsが表示する名前で：「Windows Terminal Host」ではなく「ターミナル」。",
+        },
+        {
+          title: "選んだもの",
+          body: "再生中の曲、Claudeの使用量、CPU、メモリ、GPU、ディスク、ネットワーク、Bluetooth、音量、バッテリー、マイクとカメラ、次の予定、時計。",
+        },
+      ],
+      items: [
+        {
+          title: "Claudeの利用上限",
+          bodyHtml: "PCでClaude Codeにサインインしていれば、2本の小さなバーが5時間と週の上限の使用量を示します。ポインターを重ねるとそれぞれのリセット時刻と今日のトークン数がわかります。",
+        },
+        {
+          title: "次の会議",
+          bodyHtml: "Windowsに追加したアカウントや貼り付けたカレンダーリンクから、進行中または次の予定と開始までの時間を表示。クリックで参加できます。時計のカードには月のカレンダーも。",
+        },
+        {
+          title: "マイク、カメラ、Bluetooth",
+          bodyHtml: "アプリがマイクやカメラを使っている間はアンバーのアイコンが表示され、どのアプリかもわかります。Bluetoothデバイスはバッテリー残量を表示し、少なくなるとアンバーになります。",
+        },
+        {
+          title: "忙しいアプリは？",
+          bodyHtml: "CPUやメモリにポインターを重ねると、負荷の高いアプリがバーで表示されます。数値をクリックするとタスクマネージャー、設定、カレンダーが開きます。",
+        },
+        {
+          title: "終了せずにリセット",
+          bodyHtml: "<kbd>{winReset}</kbd> か、通知領域のメニューの「Glideをリセット」で、すべてのウィンドウを元の位置に戻し、ショートカットを再起動します。何かおかしいときに。",
+        },
+        {
+          title: "設定を検索",
+          bodyHtml: "設定の検索ボックスは、Glideの8つの言語のどれでも、どのページの設定も見つけます。",
+        },
+      ],
+    },
     keyboard: {
       title: 'キーボードのために',
       points: [
@@ -90,6 +146,23 @@ export const ja: Messages = {
           bodyHtml: 'Glideをオフにするか終了すると、すべてのウィンドウが画面に戻ります。Glideが異常終了した場合も、監視機能が同じように戻します。',
         },
       ],
+      sheet: {
+        caption: "既定のショートカット。設定でどれでも変更できます。",
+        action: "操作",
+        notYet: "未対応",
+        actions: {
+          focus: "左右の列にフォーカス",
+          move: "列を移動",
+          workspace: "ワークスペース1〜9へ",
+          send: "ウィンドウをワークスペースへ送る",
+          width: "幅を切り替え：⅓、½、⅔",
+          tiled: "スクロールとタイルを切り替え",
+          zoom: "全幅、タイルでは全画面",
+          overview: "全ワークスペースのオーバービュー",
+          bar: "トップバーの表示／非表示",
+          cheat: "全ショートカットを1ページに",
+        },
+      },
     },
     downloadTitle: 'ダウンロード',
     platformsTitle: 'MacとWindows',
@@ -107,23 +180,63 @@ export const ja: Messages = {
             'お使いのプラットフォームのリポジトリでissueを作成してください：<a href="{macIssues}">Mac</a>または<a href="{windowsIssues}">Windows</a>。',
         },
         {
-          title: 'データはコンピューターの外に出ません',
+          title: "アカウントも追跡もなし",
           bodyHtml:
-            'アカウント、解析、トラッキングは一切ありません。Glideが行うのは、新しいバージョンがあるかをGitHubに問い合わせることだけです。<a href="{privacy}">プライバシーポリシー</a>',
+            "GlideはGitHubに新しいバージョンがあるかを尋ねるだけ。オンにしたトップバーの項目は、Claudeの使用量ならAnthropicというように、それぞれのサービスとだけ通信します。私たちには何も届きません。<a href=\"{privacy}\">プライバシーポリシー</a>",
         },
       ],
     },
   },
 
   strip: {
-    label: '画面の下を横方向にスライドする、ストリップ上に並んだウィンドウの列',
+    label: "Glideのデスクトップ：横長のストリップに並ぶウィンドウの列。左右の矢印キーでフォーカスを移動し、Shiftを加えるとウィンドウを動かせます。",
     swipe: 'または3本指でスワイプ',
+    tryHtml: "ここで試せます：<kbd>←</kbd> <kbd>→</kbd> で移動、<kbd>Shift</kbd> を加えるとウィンドウも一緒に。",
+    prev: "左のウィンドウにフォーカス",
+    next: "右のウィンドウにフォーカス",
+    apps: {
+      terminal: "ターミナル",
+      editor: "エディター",
+      notes: "メモ",
+      music: "ミュージック",
+      browser: "ブラウザー",
+      chat: "チャット",
+      mail: "メール",
+    },
   },
 
   tiled: {
     label: "らせん状に自動で並ぶウィンドウ：新しいウィンドウが最後のタイルを2つに分割します",
     toggle: "スクロール ⇄ タイル",
     columns: "2列または3列",
+  },
+
+  bar: {
+    label: "Glideのトップバー：ワークスペース、列のマップ、前面のアプリ、再生中の曲、Claudeの使用量、CPU、メモリ、ネットワーク、使用中のマイク、Bluetooth、次の予定、時計",
+    playing: "雨の日のピアノ",
+    event: "デザインレビュー",
+    eventIn: "12分後",
+    laterToday: "今日このあと",
+    openCalendar: "クリックでカレンダーを開きます。",
+    claudePlan: "Claude Maxプラン",
+    fiveHour: "5時間の上限",
+    weekly: "週の上限",
+    used5h: "42% 使用",
+    usedWeek: "18% 使用",
+    resets5h: "2時間 10分後にリセット · 12:00",
+    resetsWeek: "3日 23時間後にリセット · 月 9:00",
+    todayInClaude: "今日のClaude Code",
+    tokensInOut: "入力 1.2M トークン、出力 310k",
+    sessions: "6 セッション",
+    busiest: "使用量が多いアプリ:",
+    openTaskManager: "クリックするとタスク マネージャーが開きます。",
+    micInUse: "ブラウザーがマイクを使用中",
+    headphones: "ヘッドホン",
+    openBluetooth: "クリックでBluetoothの設定を開きます。",
+    today: "今日",
+    tomorrow: "明日",
+    todayEvents: ["デザインレビュー", "チームランチ"],
+    tomorrowEvents: ["リリース計画"],
   },
 
   downloads: {
@@ -143,6 +256,7 @@ export const ja: Messages = {
     caption:
       'Mac版GlideとWindows版Glideは、同じエンジンと同じショートカット（Macでは{macMod}、Windowsでは{winKey}）を共有しています。ここでは、それぞれの現在の対応状況を示します。',
     feature: '機能',
+    onlyDiff: "違いだけ表示",
     status: {
       yes: '対応',
       partial: '一部対応',
@@ -158,6 +272,7 @@ export const ja: Messages = {
       input: '入力',
       appearance: '外観',
       behavior: '動作',
+      topBar: "トップバー",
     },
     names: {
       columns: '果てしなく続く横長のストリップ上の列',
@@ -178,6 +293,7 @@ export const ja: Messages = {
       overview: 'すべてのワークスペースのオーバービュー、入力で絞り込み',
       livePreviews: 'オーバービューでウィンドウのライブプレビュー',
       shortcuts: 'すべての操作にショートカット、すべて再割り当て可能',
+      cheatSheet: "全ショートカットを1ページに表示",
       clashWarnings: 'ショートカットの競合を警告',
       swipe: '3本指のスワイプでストリップを移動',
       mouseWheel: 'マウスホイールでストリップを移動',
@@ -193,6 +309,16 @@ export const ja: Messages = {
       startAtLogin: 'ログイン時に開く',
       autoUpdates: '自動アップデート',
       runAsAdmin: '管理者として実行中のアプリを管理',
+      resetGlide: "終了せずにGlideをリセット",
+      settingsSearch: "設定を検索",
+      reportProblem: "問題を報告（添付用のログを用意）",
+      languages: "8つの言語に対応、新機能の紹介も",
+      topBar: "モニターごとのバー：ワークスペース、列のマップ、前面のアプリ",
+      barStats: "CPU、メモリ、GPU、ディスク、ネットワーク、音量、バッテリー、負荷の高いアプリ",
+      barMedia: "再生中の曲、クリックで一時停止",
+      barClaude: "Claudeプランの上限と今日の使用量",
+      barDevices: "使用中のマイクとカメラ、Bluetoothデバイスとバッテリー",
+      barCalendar: "次の予定と、時計の下の月カレンダー",
     },
     notes: {
       tiledLayout:
@@ -202,6 +328,7 @@ export const ja: Messages = {
       livePreviews: 'Macでは画面収録の許可が必要です。許可がない場合は、アプリのアイコンを表示します。',
       systemShortcuts: 'Macでは、Glideの⌃⌥ショートカットはmacOSと競合しません。',
       runAsAdmin: 'Windowsのみ：Glideを管理者として再起動してください。',
+      topBar: "Macでは、バーが届くまでメニューバーに使用中のワークスペースを表示します。",
     },
   },
 
@@ -241,6 +368,11 @@ export const ja: Messages = {
         title: 'Macでの許可',
         body: 'Glideは、ウィンドウの位置の取得と、ウィンドウの移動、サイズ変更、フォーカスのために、アクセシビリティの許可を必要とします。画面収録の許可は任意で、オーバービューのウィンドウプレビューを描画するためだけに使われます。画像がMacの外に出ることはありません。',
       },
+    },
+    topBar: {
+      title: "Windowsのトップバー",
+      bodyHtml:
+        "バーの項目は、オンにしたものしか表示しません。Claudeの使用量は、PC上のClaude Codeのサインイン情報を読み取り、プランの使用量を問い合わせるためにAnthropicにだけ送ります。この通信はAnthropicのプライバシーポリシーに従って扱われます。Glideがサインインを更新することはなく、今日のトークン数の元になるClaude Codeのログは PCから出ません。貼り付けたカレンダーリンクは、そのアドレスから取得されます。それ以外（Windowsのアカウントのカレンダー、再生中の曲、Bluetooth、マイクとカメラ、CPUなど）はWindowsから読み取られ、PCから出ません。",
     },
     website: {
       title: 'このWebサイト',

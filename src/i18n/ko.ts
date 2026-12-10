@@ -9,8 +9,16 @@ export const ko: Messages = {
   },
   header: {
     mainNav: '메인',
-    download: '다운로드',
-    platforms: 'Mac 및 Windows',
+    sections: {
+      glide: "Glide",
+      new: "상단 바",
+      tiling: "타일",
+      keys: "단축키",
+      download: "다운로드",
+      platforms: "Mac과 Windows",
+    },
+    jump: "1~6을 눌러 여기로 이동",
+    darkTheme: "다크 테마",
     source: '소스',
     language: '언어',
   },
@@ -29,6 +37,7 @@ export const ko: Messages = {
       lede: 'Glide는 모든 창을 끝없이 이어진 가로 스트립의 열에 놓고, 키보드나 트랙패드로 창 사이를 이동하게 해 줍니다. 워크스페이스를 타일로 바꿔 모든 창을 한 화면에 담을 수도 있습니다. Mac과 Windows에서 사용할 수 있습니다.',
       download: '무료 다운로드',
       meta: '오픈 소스, MIT 라이선스. 스크롤은 niri와 PaperWM, 나선형 타일은 dwindle 레이아웃 스타일.',
+      badge: "Windows 신기능: 모니터마다 바 하나",
     },
     how: {
       title: '작동 방식',
@@ -73,6 +82,53 @@ export const ko: Messages = {
         },
       ],
     },
+    fresh: {
+      eyebrow: "Windows 신기능",
+      title: "모니터마다 바 하나",
+      lede: "이제 Glide for Windows에 자체 상단 바가 있습니다. 왼쪽에는 지금 있는 곳, 가운데에는 앞에 있는 앱, 오른쪽에는 계속 지켜보고 싶은 것을 둡니다. 항목 위에 포인터를 올리면 더 많은 정보가 나옵니다.",
+      setupHtml: "설정 › 상단 바에서 켜거나 <kbd>{winBar}</kbd>를 누르세요. 표시할 항목과 순서, 바의 위치·크기·색상, 바를 표시할 모니터를 고를 수 있습니다. 창은 바 옆에 타일로 배치되고, 전체 화면 앱이 나오면 바가 비켜 줍니다.",
+      mac: "Glide for Mac에도 찾아옵니다",
+      callouts: [
+        {
+          title: "지금 있는 곳",
+          body: "워크스페이스, 화면에 보이는 열이 밝게 표시되는 열 지도, 창 아이콘, 레이아웃. 아무거나 클릭하면 그곳으로 이동합니다.",
+        },
+        {
+          title: "앞에 있는 앱",
+          body: "Windows가 보여 주는 이름으로: “Windows Terminal Host”가 아니라 “터미널”.",
+        },
+        {
+          title: "직접 고르는 항목",
+          body: "재생 중인 음악, Claude 사용량, CPU, 메모리, GPU, 디스크, 네트워크, Bluetooth, 볼륨, 배터리, 마이크와 카메라, 다음 일정, 시계.",
+        },
+      ],
+      items: [
+        {
+          title: "Claude 사용 한도",
+          bodyHtml: "PC에서 Claude Code에 로그인되어 있으면 작은 막대 두 개가 5시간 한도와 주간 한도를 얼마나 썼는지 보여 줍니다. 포인터를 올리면 각 한도가 언제 초기화되는지와 오늘의 토큰 수가 나옵니다.",
+        },
+        {
+          title: "다음 회의",
+          bodyHtml: "Windows에 추가한 계정이나 붙여 넣은 캘린더 링크에서 진행 중이거나 다가오는 일정과 시작까지 남은 시간을 보여 줍니다. 클릭하면 참여합니다. 시계 카드에는 한 달 달력이 나옵니다.",
+        },
+        {
+          title: "마이크, 카메라, Bluetooth",
+          bodyHtml: "앱이 마이크나 카메라를 쓰는 동안 호박색 아이콘이 나타나고 어떤 앱인지 알려 줍니다. Bluetooth 기기는 배터리를 표시하고, 배터리가 부족하면 호박색으로 바뀝니다.",
+        },
+        {
+          title: "바쁜 앱 찾기",
+          bodyHtml: "CPU나 메모리 위에 포인터를 올리면 가장 많이 쓰는 앱을 막대로 보여 줍니다. 수치를 클릭하면 작업 관리자, 설정, 캘린더가 열립니다.",
+        },
+        {
+          title: "종료하지 않고 재설정",
+          bodyHtml: "<kbd>{winReset}</kbd>를 누르거나 알림 영역 메뉴에서 Glide 재설정을 고르면 모든 창을 제자리로 돌려놓고 단축키를 다시 시작합니다. 뭔가 잘못됐을 때 쓰세요.",
+        },
+        {
+          title: "설정 검색",
+          bodyHtml: "설정의 검색 상자는 Glide의 여덟 가지 언어 모두에서 어느 페이지의 설정이든 찾아 줍니다.",
+        },
+      ],
+    },
     keyboard: {
       title: '키보드를 위해 만들었습니다',
       points: [
@@ -90,6 +146,23 @@ export const ko: Messages = {
           bodyHtml: 'Glide를 끄거나 종료하면 모든 창이 화면으로 돌아옵니다. Glide가 비정상 종료되어도 감시 프로그램이 똑같이 처리합니다.',
         },
       ],
+      sheet: {
+        caption: "기본 단축키입니다. 설정에서 무엇이든 바꿀 수 있습니다.",
+        action: "동작",
+        notYet: "아직 없음",
+        actions: {
+          focus: "양옆 열에 포커스",
+          move: "열 이동",
+          workspace: "워크스페이스 1~9로 이동",
+          send: "창을 워크스페이스로 보내기",
+          width: "너비 전환: ⅓, ½, ⅔",
+          tiled: "스크롤과 타일 전환",
+          zoom: "전체 너비, 타일에서는 전체 화면",
+          overview: "모든 워크스페이스 개요",
+          bar: "상단 바 보이기/숨기기",
+          cheat: "모든 단축키를 한 페이지에",
+        },
+      },
     },
     downloadTitle: '다운로드',
     platformsTitle: 'Mac과 Windows',
@@ -107,23 +180,63 @@ export const ko: Messages = {
             '사용하는 플랫폼의 저장소에 이슈를 등록해 주세요: <a href="{macIssues}">Mac</a> 또는 <a href="{windowsIssues}">Windows</a>.',
         },
         {
-          title: '컴퓨터 밖으로 나가는 정보는 없습니다',
+          title: "계정도 추적도 없음",
           bodyHtml:
-            '계정도, 분석도, 추적도 없습니다. Glide는 GitHub에 새 버전이 있는지만 확인합니다. <a href="{privacy}">개인정보 처리방침</a>',
+            "Glide는 GitHub에 새 버전이 있는지만 묻고, 켜 둔 상단 바 항목은 Claude 사용량이라면 Anthropic처럼 각자의 서비스하고만 통신합니다. 저희에게는 아무것도 오지 않습니다. <a href=\"{privacy}\">개인정보 처리방침</a>",
         },
       ],
     },
   },
 
   strip: {
-    label: '화면 아래로 미끄러지듯 이동하는 가로 스트립 위의 창 열',
+    label: "Glide가 있는 데스크톱: 가로 스트립 위에 늘어선 창의 열. 왼쪽·오른쪽 화살표 키로 포커스를 옮기고, Shift를 함께 누르면 창을 옮깁니다.",
     swipe: '또는 세 손가락으로 쓸어넘기기',
+    tryHtml: "여기서 해 보세요: <kbd>←</kbd> <kbd>→</kbd>로 이동하고, <kbd>Shift</kbd>를 더하면 창도 함께 옮겨집니다.",
+    prev: "왼쪽 창에 포커스",
+    next: "오른쪽 창에 포커스",
+    apps: {
+      terminal: "터미널",
+      editor: "편집기",
+      notes: "메모",
+      music: "음악",
+      browser: "브라우저",
+      chat: "채팅",
+      mail: "메일",
+    },
   },
 
   tiled: {
     label: "나선형으로 스스로 배치되는 창: 새 창이 마지막 타일을 둘로 나눕니다",
     toggle: "스크롤 ⇄ 타일",
     columns: "2열 또는 3열",
+  },
+
+  bar: {
+    label: "Glide의 상단 바: 워크스페이스, 열 지도, 앞에 있는 앱, 재생 중인 음악, Claude 사용량, CPU, 메모리, 네트워크, 사용 중인 마이크, Bluetooth, 다음 일정, 시계",
+    playing: "비 오는 날의 피아노",
+    event: "디자인 리뷰",
+    eventIn: "12분 후",
+    laterToday: "오늘 이후 일정",
+    openCalendar: "클릭하면 캘린더를 엽니다.",
+    claudePlan: "Claude Max 요금제",
+    fiveHour: "5시간 한도",
+    weekly: "주간 한도",
+    used5h: "42% 사용",
+    usedWeek: "18% 사용",
+    resets5h: "2시간 10분 후 초기화 · 12:00",
+    resetsWeek: "3일 23시간 후 초기화 · 월 9:00",
+    todayInClaude: "오늘의 Claude Code",
+    tokensInOut: "입력 토큰 1.2M, 출력 310k",
+    sessions: "세션 6개",
+    busiest: "가장 많이 사용하는 앱:",
+    openTaskManager: "클릭하면 작업 관리자가 열립니다.",
+    micInUse: "브라우저에서 마이크 사용 중",
+    headphones: "헤드폰",
+    openBluetooth: "클릭하면 Bluetooth 설정을 엽니다.",
+    today: "오늘",
+    tomorrow: "내일",
+    todayEvents: ["디자인 리뷰", "팀 점심"],
+    tomorrowEvents: ["릴리스 계획"],
   },
 
   downloads: {
@@ -142,6 +255,7 @@ export const ko: Messages = {
     caption:
       'Mac용 Glide와 Windows용 Glide는 같은 엔진과 같은 단축키를 사용합니다(Mac은 {macMod}, Windows는 {winKey}). 현재 각 버전이 지원하는 기능은 다음과 같습니다.',
     feature: '기능',
+    onlyDiff: "다른 점만 보기",
     status: {
       yes: '지원',
       partial: '일부 지원',
@@ -157,6 +271,7 @@ export const ko: Messages = {
       input: '입력',
       appearance: '모양',
       behavior: '동작',
+      topBar: "상단 바",
     } satisfies Record<GroupId, string>,
     names: {
       columns: '끝없는 가로 스트립 위의 열',
@@ -177,6 +292,7 @@ export const ko: Messages = {
       overview: '모든 워크스페이스의 개요, 입력하여 필터링',
       livePreviews: '개요에서 실시간 창 미리보기',
       shortcuts: '모든 동작에 단축키 제공, 전부 변경 가능',
+      cheatSheet: "모든 단축키를 한 페이지에 표시",
       clashWarnings: '충돌하는 단축키 경고',
       swipe: '세 손가락 쓸어넘기기로 스트립 이동',
       mouseWheel: '마우스 휠로 스트립 이동',
@@ -192,6 +308,16 @@ export const ko: Messages = {
       startAtLogin: '로그인 시 시작',
       autoUpdates: '자동 업데이트',
       runAsAdmin: '관리자 권한으로 실행되는 앱 관리',
+      resetGlide: "종료하지 않고 Glide 재설정",
+      settingsSearch: "설정 검색",
+      reportProblem: "문제 보고, 첨부할 로그 준비",
+      languages: "여덟 가지 언어, 새로운 기능 소개 포함",
+      topBar: "모니터마다 바: 워크스페이스, 열 지도, 앞에 있는 앱",
+      barStats: "CPU, 메모리, GPU, 디스크, 네트워크, 볼륨, 배터리와 가장 바쁜 앱",
+      barMedia: "재생 중인 음악, 클릭해 일시 정지",
+      barClaude: "Claude 요금제 한도와 오늘의 사용량",
+      barDevices: "사용 중인 마이크와 카메라, Bluetooth 기기와 배터리",
+      barCalendar: "다음 일정과 시계 아래의 한 달 달력",
     } satisfies Record<FeatureId, string>,
     notes: {
       tiledLayout:
@@ -201,6 +327,7 @@ export const ko: Messages = {
       livePreviews: 'Mac에서는 화면 기록 권한이 있을 때만 제공되며, 권한이 없으면 앱 아이콘이 표시됩니다.',
       systemShortcuts: 'Mac에서는 Glide의 ⌃⌥ 단축키가 macOS와 충돌하지 않습니다.',
       runAsAdmin: 'Windows 전용: Glide를 관리자 권한으로 다시 시작하세요.',
+      topBar: "Mac에서는 바가 나올 때까지 메뉴 막대에 사용 중인 워크스페이스를 표시합니다.",
     } satisfies Record<NotedFeatureId, string>,
   },
 
@@ -240,6 +367,11 @@ export const ko: Messages = {
         title: 'Mac에서의 권한',
         body: 'Glide가 창 위치를 읽고, 창을 이동하고 크기를 조절하고 포커스를 맞추려면 손쉬운 사용 권한이 필요합니다. 화면 기록은 선택 사항이며 개요에서 창 미리보기를 그리는 데에만 사용됩니다. 이미지는 Mac 밖으로 나가지 않습니다.',
       },
+    },
+    topBar: {
+      title: "Windows의 상단 바",
+      bodyHtml:
+        "바의 항목은 켠 것만 표시합니다. Claude 사용량은 PC에 있는 Claude Code의 로그인 정보를 읽어 요금제 사용량을 묻기 위해 Anthropic에만 보내며, 이 요청은 Anthropic의 개인정보 처리방침에 따라 처리됩니다. Glide는 로그인을 갱신하지 않으며, 오늘의 토큰 수를 알려 주는 Claude Code 로그는 PC에만 남습니다. 붙여 넣은 캘린더 링크는 해당 주소에서 가져옵니다. 그 밖의 모든 것(Windows 계정의 캘린더, 재생 중인 음악, Bluetooth, 마이크와 카메라, CPU 등)은 Windows에서 읽으며 PC를 떠나지 않습니다.",
     },
     website: {
       title: '이 웹사이트',

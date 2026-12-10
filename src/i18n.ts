@@ -100,6 +100,9 @@ export function tokens(lang: Lang): Record<string, string> {
     winOverview: 'Win+Tab',
     winTiled: `Win+${ctrl}+T`,
     winTiledColumns: `Win+${ctrl}+G`,
+    winBar: `Win+${ctrl}+B`,
+    winReset: `Win+${ctrl}+Shift+Backspace`,
+    ctrl,
     appData: '%APPDATA%\\Glide',
     localAppData: '%LOCALAPPDATA%\\Glide',
   };

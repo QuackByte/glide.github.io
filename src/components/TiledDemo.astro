@@ -1,10 +1,13 @@
 ---
 import { messages, tokens, type Lang } from '../i18n';
+import Window from './Window.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = messages[lang].tiled;
 const keys = tokens(lang);
+const apps = messages[lang].strip.apps;
+const kinds = ['editor', 'terminal', 'browser', 'notes', 'chat'] as const;
 
 type Rect = [left: number, top: number, width: number, height: number];
 
@@ -40,12 +43,12 @@ const pos = ([l, tp, w, h]: Rect) => `left:${l}%;top:${tp}%;width:${w}%;height:$
 <figure class="demo">
   <div class="tiled" role="img" aria-label={t.label} data-frames={JSON.stringify(frames)}>
     <div class="tiled-area">
-      {still.map((tile) => (
-        <div class:list={['tiled-tile', { 'is-hidden': !tile.shown, 'is-focus': tile.focus }]} style={pos(tile.rect)}><i /></div>
+      {still.map((tile, i) => (
+        <div class:list={['tiled-tile', { 'is-hidden': !tile.shown, 'is-focus': tile.focus }]} style={pos(tile.rect)}><Window kind={kinds[i]} title={apps[kinds[i]]} /></div>
       ))}
     </div>
   </div>
-  <figcaption class="strip-keys">
+  <figcaption class="demo-keys">
     <span><kbd>{keys.macTiled}</kbd> <kbd>{keys.winTiled}</kbd> {t.toggle}</span>
     <span><kbd>{keys.macTiledColumns}</kbd> <kbd>{keys.winTiledColumns}</kbd> {t.columns}</span>
   </figcaption>

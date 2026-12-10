@@ -7,7 +7,11 @@ const { lang } = Astro.props;
 const t = messages[lang];
 const fill = filler(lang);
 ---
-<div class="table-scroll">
+<label class="parity-filter">
+  <input type="checkbox" data-parity-filter />
+  <span>{t.parity.onlyDiff}</span>
+</label>
+<div class="table-scroll" data-parity>
   <table class="parity">
     <caption>
       {fill(t.parity.caption)}
@@ -16,10 +20,10 @@ const fill = filler(lang);
       <tr><th scope="col">{t.parity.feature}</th><th scope="col">Mac</th><th scope="col">Windows</th></tr>
     </thead>
     {groups.map((group) => (
-      <tbody>
+      <tbody data-same={(group.features as readonly { mac: string; windows: string }[]).every((f) => f.mac === f.windows) ? '' : undefined}>
         <tr><th scope="rowgroup" colspan="3">{t.features.groups[group.id]}</th></tr>
         {group.features.map((f) => (
-          <tr>
+          <tr data-same={f.mac === f.windows ? '' : undefined}>
             <th scope="row">
               {t.features.names[f.id]}
               {'note' in f && <span class="note">{t.features.notes[f.id as NotedFeatureId]}</span>}
@@ -32,3 +36,10 @@ const fill = filler(lang);
     ))}
   </table>
 </div>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLInputElement>('[data-parity-filter]')) {
+    const table = box.closest('section')?.querySelector<HTMLElement>('[data-parity]');
+    box.addEventListener('change', () => table?.classList.toggle('only-diff', box.checked));
+  }
+</script>

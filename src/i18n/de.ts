@@ -8,8 +8,16 @@ export const de: Messages = {
   },
   header: {
     mainNav: 'Hauptnavigation',
-    download: 'Download',
-    platforms: 'Mac & Windows',
+    sections: {
+      glide: "Glide",
+      new: "Obere Leiste",
+      tiling: "Gekachelt",
+      keys: "Kürzel",
+      download: "Download",
+      platforms: "Mac & Windows",
+    },
+    jump: "Drück 1 bis 6, um hierher zu springen",
+    darkTheme: "Dunkles Design",
     source: 'Quellcode',
     // Label of the language picker; the language names themselves are never translated.
     language: 'Sprache',
@@ -29,6 +37,7 @@ export const de: Messages = {
       lede: 'Glide setzt jedes Fenster in eine Spalte auf einem endlosen horizontalen Band und bringt dich per Tastatur oder Trackpad von Fenster zu Fenster. Oder kachle einen Arbeitsbereich, damit alle Fenster auf den Bildschirm passen. Für Mac und Windows.',
       download: 'Kostenlos herunterladen',
       meta: 'Open Source, MIT-Lizenz. Scrollt wie niri und PaperWM, kachelt spiralförmig wie ein Dwindle-Layout.',
+      badge: "Neu unter Windows: eine Leiste auf jedem Monitor",
     },
     how: {
       title: 'So funktioniert es',
@@ -73,6 +82,53 @@ export const de: Messages = {
         },
       ],
     },
+    fresh: {
+      eyebrow: "Neu unter Windows",
+      title: "Eine Leiste auf jedem Monitor",
+      lede: "Glide für Windows hat jetzt eine eigene obere Leiste: links, wo du bist, in der Mitte die App im Vordergrund, und rechts alles, was du im Blick behalten willst. Fahr mit der Maus über ein Element, um mehr zu sehen.",
+      setupHtml: "Schalte sie unter Einstellungen › Obere Leiste ein, oder mit <kbd>{winBar}</kbd>. Wähle die Elemente und ihre Reihenfolge, Position, Größe und Farben der Leiste und welche Monitore eine haben. Fenster kacheln sich daneben, und bei Vollbild-Apps tritt sie zur Seite.",
+      mac: "Kommt zu Glide für Mac",
+      callouts: [
+        {
+          title: "Wo du bist",
+          body: "Deine Arbeitsbereiche, eine Karte der Spalten mit den sichtbaren hervorgehoben, die Symbole der Fenster und die Anordnung. Klick auf eines davon, um dorthin zu gehen.",
+        },
+        {
+          title: "Die App im Vordergrund",
+          body: "Unter dem Namen, den Windows ihr gibt: „Terminal“, nicht „Windows Terminal Host“.",
+        },
+        {
+          title: "Was du auswählst",
+          body: "Was gerade läuft, Claude-Nutzung, CPU, Arbeitsspeicher, GPU, Datenträger, Netzwerk, Bluetooth, Lautstärke, Akku, Mikrofon und Kamera, dein nächster Termin und die Uhr.",
+        },
+      ],
+      items: [
+        {
+          title: "Deine Claude-Limits",
+          bodyHtml: "Ist Claude Code auf deinem PC angemeldet, zeigen zwei kleine Balken, wie viel du von deinem 5-Stunden- und Wochenlimit verbraucht hast. Fahr darüber, um zu sehen, wann sie zurückgesetzt werden, und die heutigen Tokens.",
+        },
+        {
+          title: "Dein nächstes Meeting",
+          bodyHtml: "Der laufende oder nächste Termin aus den Konten in Windows oder jedem Kalenderlink, den du einfügst, mit der Zeit bis zum Beginn. Klick, um teilzunehmen. Die Karte der Uhr zeigt den Monat.",
+        },
+        {
+          title: "Mikrofon, Kamera, Bluetooth",
+          bodyHtml: "Ein bernsteinfarbenes Symbol, solange eine App Mikrofon oder Kamera nutzt, und welche App es ist. Bluetooth-Geräte zeigen ihren Akku und werden bernsteinfarben, wenn einer fast leer ist.",
+        },
+        {
+          title: "Welche App beschäftigt ist",
+          bodyHtml: "Fahr über CPU oder Arbeitsspeicher, um die hungrigsten Apps mit Balken zu sehen. Klick auf einen Wert, um den Task-Manager, die Einstellungen oder den Kalender zu öffnen.",
+        },
+        {
+          title: "Zurücksetzen, ohne zu beenden",
+          bodyHtml: "<kbd>{winReset}</kbd> oder „Glide zurücksetzen“ im Menü des Infobereichs bringt jedes Fenster an seinen Platz zurück und startet die Kürzel neu, falls etwas schiefgeht.",
+        },
+        {
+          title: "Einstellungen durchsuchen",
+          bodyHtml: "Das Suchfeld in den Einstellungen findet jede Einstellung auf jeder Seite, in jeder der acht Sprachen von Glide.",
+        },
+      ],
+    },
     keyboard: {
       title: 'Für die Tastatur gemacht',
       points: [
@@ -90,6 +146,23 @@ export const de: Messages = {
           bodyHtml: 'Schalte Glide aus oder beende es, und jedes Fenster kehrt auf den Bildschirm zurück. Stürzt Glide ab, erledigt das ein Wächterprozess.',
         },
       ],
+      sheet: {
+        caption: "Die Standardkürzel. Ändere jedes davon in den Einstellungen.",
+        action: "Aktion",
+        notYet: "Noch nicht",
+        actions: {
+          focus: "Spalte links oder rechts fokussieren",
+          move: "Spalte verschieben",
+          workspace: "Zu Arbeitsbereich 1 bis 9",
+          send: "Fenster in einen Arbeitsbereich schicken",
+          width: "Breite wechseln: ⅓, ½, ⅔",
+          tiled: "Zwischen scrollend und gekachelt wechseln",
+          zoom: "Volle Breite, gekachelt Vollbild",
+          overview: "Übersicht aller Arbeitsbereiche",
+          bar: "Obere Leiste ein- oder ausblenden",
+          cheat: "Alle Kürzel auf einer Seite",
+        },
+      },
     },
     downloadTitle: 'Download',
     platformsTitle: 'Mac und Windows',
@@ -107,23 +180,63 @@ export const de: Messages = {
             'Eröffne ein Issue im Repository deiner Plattform: <a href="{macIssues}">Mac</a> oder <a href="{windowsIssues}">Windows</a>.',
         },
         {
-          title: 'Nichts verlässt deinen Computer',
+          title: "Keine Konten, kein Tracking",
           bodyHtml:
-            'Keine Konten, keine Analyse, kein Tracking. Glide fragt GitHub lediglich, ob es eine neuere Version gibt. <a href="{privacy}">Datenschutzerklärung</a>',
+            "Glide fragt GitHub, ob es eine neuere Version gibt, und die Elemente der oberen Leiste, die du einschaltest, sprechen nur mit ihrem eigenen Dienst, etwa Anthropic für die Claude-Nutzung. Bei uns kommt nichts an. <a href=\"{privacy}\">Datenschutzerklärung</a>",
         },
       ],
     },
   },
 
   strip: {
-    label: 'Fensterspalten auf einem horizontalen Band, das unter dem Bildschirm gleitet',
+    label: "Ein Desktop mit Glide: Spalten von Fenstern auf einem horizontalen Band. Mit den Pfeiltasten links und rechts bewegst du den Fokus, mit der Umschalttaste das Fenster.",
     swipe: 'oder mit drei Fingern wischen',
+    tryHtml: "Probier es hier: <kbd>←</kbd> <kbd>→</kbd> gleiten, mit <kbd>Umschalt</kbd> nimmst du das Fenster mit.",
+    prev: "Fenster links fokussieren",
+    next: "Fenster rechts fokussieren",
+    apps: {
+      terminal: "Terminal",
+      editor: "Editor",
+      notes: "Notizen",
+      music: "Musik",
+      browser: "Browser",
+      chat: "Chat",
+      mail: "Mail",
+    },
   },
 
   tiled: {
     label: "Fenster, die sich spiralförmig selbst kacheln: Jedes neue Fenster teilt die letzte Kachel in zwei",
     toggle: "scrollend ⇄ gekachelt",
     columns: "2 oder 3 Spalten",
+  },
+
+  bar: {
+    label: "Die obere Leiste von Glide: Arbeitsbereiche, eine Karte der Spalten, die App im Vordergrund, was gerade läuft, Claude-Nutzung, CPU, Arbeitsspeicher, Netzwerk, das Mikrofon in Benutzung, Bluetooth, der nächste Termin und die Uhr",
+    playing: "Klavier für Regentage",
+    event: "Design-Review",
+    eventIn: "in 12 Min.",
+    laterToday: "Später heute",
+    openCalendar: "Klicke, um den Kalender zu öffnen.",
+    claudePlan: "Claude-Max-Plan",
+    fiveHour: "5-Stunden-Limit",
+    weekly: "Wochenlimit",
+    used5h: "42 % genutzt",
+    usedWeek: "18 % genutzt",
+    resets5h: "Zurückgesetzt in 2 Std. 10 Min. · 12:00",
+    resetsWeek: "Zurückgesetzt in 3 T. 23 Std. · Mo 9:00",
+    todayInClaude: "Heute in Claude Code",
+    tokensInOut: "1,2M Tokens Eingabe, 310k Ausgabe",
+    sessions: "6 Sitzungen",
+    busiest: "Am meisten nutzen:",
+    openTaskManager: "Klicke, um den Task-Manager zu öffnen.",
+    micInUse: "Mikrofon benutzt von Browser",
+    headphones: "Kopfhörer",
+    openBluetooth: "Klicke, um die Bluetooth-Einstellungen zu öffnen.",
+    today: "Heute",
+    tomorrow: "Morgen",
+    todayEvents: ["Design-Review", "Team-Mittagessen"],
+    tomorrowEvents: ["Release-Planung"],
   },
 
   downloads: {
@@ -142,6 +255,7 @@ export const de: Messages = {
     caption:
       'Glide für Mac und Glide für Windows teilen sich eine Engine und dieselben Tastenkürzel ({macMod} auf dem Mac, {winKey} unter Windows). So viel kann jedes von beiden heute.',
     feature: 'Funktion',
+    onlyDiff: "Nur Unterschiede",
     status: {
       yes: 'Ja',
       partial: 'Teilweise',
@@ -157,6 +271,7 @@ export const de: Messages = {
       input: 'Eingabe',
       appearance: 'Darstellung',
       behavior: 'Verhalten',
+      topBar: "Obere Leiste",
     },
     names: {
       columns: 'Spalten auf einem endlosen horizontalen Band',
@@ -177,6 +292,7 @@ export const de: Messages = {
       overview: 'Übersicht aller Arbeitsbereiche, durch Tippen filterbar',
       livePreviews: 'Live-Vorschauen der Fenster in der Übersicht',
       shortcuts: 'Ein Tastenkürzel für jede Aktion, alle anpassbar',
+      cheatSheet: "Alle Kürzel auf einer Seite",
       clashWarnings: 'Warnungen bei kollidierenden Tastenkürzeln',
       swipe: 'Dreifingerwischen entlang des Bands',
       mouseWheel: 'Mausrad entlang des Bands',
@@ -192,6 +308,16 @@ export const de: Messages = {
       startAtLogin: 'Beim Anmelden starten',
       autoUpdates: 'Automatische Updates',
       runAsAdmin: 'Apps verwalten, die als Administrator laufen',
+      resetGlide: "Glide zurücksetzen, ohne es zu beenden",
+      settingsSearch: "Einstellungen durchsuchen",
+      reportProblem: "Problem melden, mit dem Protokoll zum Anhängen",
+      languages: "In acht Sprachen, Neuigkeiten inklusive",
+      topBar: "Eine Leiste auf jedem Monitor: Arbeitsbereiche, Spaltenkarte, App im Vordergrund",
+      barStats: "CPU, Arbeitsspeicher, GPU, Datenträger, Netzwerk, Lautstärke und Akku, mit den hungrigsten Apps",
+      barMedia: "Was gerade läuft, per Klick pausieren",
+      barClaude: "Limits des Claude-Tarifs und heutige Nutzung",
+      barDevices: "Mikrofon und Kamera in Benutzung, Bluetooth-Geräte und ihr Akku",
+      barCalendar: "Nächster Termin und der Monat unter der Uhr",
     },
     notes: {
       tiledLayout:
@@ -201,6 +327,7 @@ export const de: Messages = {
       livePreviews: 'Auf dem Mac mit der Berechtigung „Bildschirmaufnahme“; ohne sie werden App-Symbole angezeigt.',
       systemShortcuts: 'Auf dem Mac kollidieren die ⌃⌥-Tastenkürzel von Glide nicht mit macOS.',
       runAsAdmin: 'Nur unter Windows: Glide als Administrator neu starten.',
+      topBar: "Auf dem Mac zeigt die Menüleiste die genutzten Arbeitsbereiche, bis die Leiste kommt.",
     },
   },
 
@@ -240,6 +367,11 @@ export const de: Messages = {
         title: 'Berechtigungen auf dem Mac',
         body: 'Glide benötigt die Berechtigung für die Bedienungshilfen, um Fensterpositionen zu lesen und Fenster zu bewegen, ihre Größe zu ändern und sie zu fokussieren. Die Bildschirmaufnahme ist optional und dient nur dazu, Fenstervorschauen in der Übersicht zu zeichnen; die Bilder verlassen deinen Mac nie.',
       },
+    },
+    topBar: {
+      title: "Die obere Leiste unter Windows",
+      bodyHtml:
+        "Die Elemente der Leiste zeigen nur, was du einschaltest. Die Claude-Nutzung liest die Anmeldung von Claude Code auf deinem PC und schickt sie nur an Anthropic, um die Nutzung deines Tarifs abzufragen, gemäß der Datenschutzerklärung von Anthropic; Glide erneuert sie nie, und die Protokolle von Claude Code, aus denen die heutigen Tokens stammen, bleiben auf deinem PC. Kalenderlinks, die du einfügst, werden von ihrer eigenen Adresse abgerufen. Alles andere (die Kalender der Konten in Windows, was gerade läuft, Bluetooth, Mikrofon und Kamera, CPU und der Rest) wird aus Windows gelesen und bleibt auf deinem PC.",
     },
     website: {
       title: 'Diese Website',
