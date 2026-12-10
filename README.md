@@ -23,6 +23,10 @@ To change a sentence, edit it in every language file (or in English and let tran
 
 The download buttons link to each app's latest GitHub release. In the browser, the page asks GitHub's API for that release and points them straight at the files (`*-macOS.zip`, `*-x64-Setup.exe`, `*-arm64-Setup.exe`), so a new release shows up without rebuilding the site. Keep those asset names in the apps' release workflows.
 
+## Page layout
+
+The home page is drawn as a desktop with Glide on it. The header copies Glide for Windows' top bar: the sections listed in [`src/data/sections.ts`](src/data/sections.ts) are its numbered workspaces, and the number keys jump to them. The hero's strip ([`StripDemo.astro`](src/components/StripDemo.astro)) can be driven with ← and → (Shift moves the window), and [`TopBarDemo.astro`](src/components/TopBarDemo.astro) draws the top bar with its hover cards. The page is dark only; colors are the tokens at the top of `src/styles/global.css`.
+
 ## Mac and Windows parity
 
 [`src/data/features.ts`](src/data/features.ts) lists what each app does, and the home page renders it as the "Mac & Windows" table. It's the one place that tracks parity between the two apps. It holds feature ids and statuses; the names and notes are in the message files (`features.names` and `features.notes`, keyed by id):

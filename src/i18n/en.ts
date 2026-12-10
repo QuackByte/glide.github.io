@@ -28,6 +28,7 @@
 //     {winKey} {winOverview}              Win and Win+Tab
 //     {macTiled} {macTiledColumns}        ⌃⌥T and ⌃⌥G
 //     {winTiled} {winTiledColumns}        Win+Ctrl+T and Win+Ctrl+G
+//     {winBar} {winReset}                 Win+Ctrl+B and Win+Ctrl+Shift+Backspace
 //     {appData} {localAppData}            Windows folders shown in the privacy policy
 //     {date}                              only in privacy.updated: the formatted date
 //
@@ -43,8 +44,18 @@ export const en = {
   },
   header: {
     mainNav: 'Main',
-    download: 'Download',
-    platforms: 'Mac & Windows',
+    // The site's top bar works like Glide's: each section is a numbered workspace.
+    sections: {
+      glide: 'Glide',
+      new: 'Top bar',
+      tiling: 'Tiled',
+      keys: 'Shortcuts',
+      download: 'Download',
+      platforms: 'Mac & Windows',
+    },
+    // Tooltip on the numbered sections.
+    jump: 'Press 1 to 6 to jump here',
+    darkTheme: 'Dark theme',
     source: 'Source',
     // Label of the language picker; the language names themselves are never translated.
     language: 'Language',
@@ -64,6 +75,7 @@ export const en = {
       lede: 'Glide puts every window in a column on an endless horizontal strip and moves you through them with the keyboard or trackpad. Or tile a workspace so every window fits on screen. For Mac and Windows.',
       download: 'Download free',
       meta: 'Open source, MIT license. Scrolls like niri and PaperWM, tiles like a dwindle layout.',
+      badge: 'New on Windows: a bar for every monitor',
     },
     how: {
       title: 'How it works',
@@ -108,6 +120,59 @@ export const en = {
         },
       ],
     },
+    fresh: {
+      eyebrow: 'New on Windows',
+      title: 'A bar for every monitor',
+      lede: 'Glide for Windows now has its own top bar: where you are on the left, the app in front in the middle, and whatever you want to keep an eye on at the right. Hover over anything for more.',
+      setupHtml:
+        'Turn it on in Settings › Top bar, or with <kbd>{winBar}</kbd>. Choose the items and their order, the bar’s position, size and colors, and which monitors have one. Windows tile beside it, and it steps aside for full-screen apps.',
+      mac: 'Coming to Glide for Mac',
+      callouts: [
+        {
+          title: 'Where you are',
+          body: 'Your workspaces, a map of the columns with the ones on screen lit, the windows’ icons and the layout. Click any of them to go there.',
+        },
+        {
+          title: 'The app in front',
+          body: 'By the name Windows shows for it: “Terminal”, not “Windows Terminal Host”.',
+        },
+        {
+          title: 'What you pick',
+          body: 'What’s playing, Claude usage, CPU, memory, GPU, disk, network, Bluetooth, volume, battery, microphone and camera, your next event and the clock.',
+        },
+      ],
+      items: [
+        {
+          title: 'Your Claude limits',
+          bodyHtml:
+            'With Claude Code signed in on your PC, two small bars show how much of your 5-hour and weekly limits you’ve used. Hover for when each resets, and today’s tokens.',
+        },
+        {
+          title: 'Your next meeting',
+          bodyHtml:
+            'The event going on or coming up, from the accounts in Windows or any calendar link you paste, with how long until it starts. Click to join. The clock’s card shows the month.',
+        },
+        {
+          title: 'Microphone, camera, Bluetooth',
+          bodyHtml:
+            'An amber icon while any app uses your microphone or camera, and which app it is. Bluetooth devices show their battery and turn amber when one runs low.',
+        },
+        {
+          title: 'Which app is busy',
+          bodyHtml:
+            'Hover over CPU or memory for the busiest apps, with bars. Click a figure to open Task Manager, Settings or the calendar.',
+        },
+        {
+          title: 'Reset without quitting',
+          bodyHtml:
+            '<kbd>{winReset}</kbd>, or Reset Glide in the tray menu, puts every window back in place and restarts the shortcuts, for when something goes wrong.',
+        },
+        {
+          title: 'Search Settings',
+          bodyHtml: 'The search box in Settings finds any setting on any page, in any of Glide’s eight languages.',
+        },
+      ],
+    },
     keyboard: {
       title: 'Made for the keyboard',
       points: [
@@ -125,6 +190,24 @@ export const en = {
           bodyHtml: 'Turn Glide off or quit it and every window comes back on screen. If Glide crashes, a watchdog does the same.',
         },
       ],
+      // The shortcut sheet beside the points: the default keys of a few actions.
+      sheet: {
+        caption: 'The defaults. Change any of them in Settings.',
+        action: 'Action',
+        notYet: 'Not yet',
+        actions: {
+          focus: 'Focus the column on either side',
+          move: 'Move the column',
+          workspace: 'Go to workspace 1 to 9',
+          send: 'Send the window to a workspace',
+          width: 'Cycle the width: ⅓, ½, ⅔',
+          tiled: 'Switch between scrolling and tiled',
+          zoom: 'Full width, or full screen when tiled',
+          overview: 'Overview of every workspace',
+          bar: 'Show or hide the top bar',
+          cheat: 'Every shortcut on one page',
+        },
+      },
     },
     downloadTitle: 'Download',
     platformsTitle: 'Mac and Windows',
@@ -142,23 +225,66 @@ export const en = {
             'Open an issue in your platform’s repository: <a href="{macIssues}">Mac</a> or <a href="{windowsIssues}">Windows</a>.',
         },
         {
-          title: 'Nothing leaves your computer',
+          title: 'No accounts, no tracking',
           bodyHtml:
-            'No accounts, analytics or tracking. Glide only asks GitHub whether there’s a newer version. <a href="{privacy}">Privacy policy</a>',
+            'Glide asks GitHub whether there’s a newer version, and the top bar items you turn on talk only to their own service, such as Anthropic for Claude usage. Nothing comes to us. <a href="{privacy}">Privacy policy</a>',
         },
       ],
     },
   },
 
   strip: {
-    label: 'Columns of windows on a horizontal strip sliding under the screen',
+    label: 'A desktop with Glide: columns of windows on a horizontal strip. Use the left and right arrow keys to move the focus, with Shift to move the window.',
     swipe: 'or swipe three fingers',
+    tryHtml: 'Try it here: <kbd>←</kbd> <kbd>→</kbd> glide, add <kbd>Shift</kbd> to take the window along.',
+    prev: 'Focus the window on the left',
+    next: 'Focus the window on the right',
+    // Names on the windows' title bars in the demos.
+    apps: {
+      terminal: 'Terminal',
+      editor: 'Editor',
+      notes: 'Notes',
+      music: 'Music',
+      browser: 'Browser',
+      chat: 'Chat',
+      mail: 'Mail',
+    },
   },
 
   tiled: {
     label: 'Windows tiling themselves in a spiral: each new window splits the last tile in two',
     toggle: 'scrolling ⇄ tiled',
     columns: '2 or 3 columns',
+  },
+
+  // The top bar drawing in the "New on Windows" section. Made-up figures, events and track;
+  // the card wording is Glide for Windows' own (src/Glide.Core/Strings*.cs in that repo).
+  bar: {
+    label: "Glide’s top bar: workspaces, a map of the columns, the app in front, what’s playing, Claude usage, CPU, memory, network, the microphone in use, Bluetooth, the next event and the clock",
+    playing: "Rainy day piano",
+    event: "Design review",
+    eventIn: "in 12 min",
+    laterToday: "Later today",
+    openCalendar: "Click to open the calendar.",
+    claudePlan: "Claude Max plan",
+    fiveHour: "5-hour limit",
+    weekly: "Weekly limit",
+    used5h: "42% used",
+    usedWeek: "18% used",
+    resets5h: "Resets in 2 h 10 min · 12:00",
+    resetsWeek: "Resets in 3 d 23 h · Mon 9:00",
+    todayInClaude: "Today in Claude Code",
+    tokensInOut: "1.2M tokens in, 310k out",
+    sessions: "6 sessions",
+    busiest: "Using the most:",
+    openTaskManager: "Click to open Task Manager.",
+    micInUse: "Microphone in use by Browser",
+    headphones: "Headphones",
+    openBluetooth: "Click to open Bluetooth settings.",
+    today: "Today",
+    tomorrow: "Tomorrow",
+    todayEvents: ["Design review", "Team lunch"],
+    tomorrowEvents: ["Release planning"],
   },
 
   downloads: {
@@ -177,6 +303,7 @@ export const en = {
     caption:
       'Glide for Mac and Glide for Windows share one engine and the same shortcuts ({macMod} on Mac, {winKey} on Windows). This is what each does today.',
     feature: 'Feature',
+    onlyDiff: 'Only what differs',
     status: {
       yes: 'Yes',
       partial: 'Partly',
@@ -192,6 +319,7 @@ export const en = {
       input: 'Input',
       appearance: 'Appearance',
       behavior: 'Behavior',
+      topBar: 'Top bar',
     } satisfies Record<GroupId, string>,
     names: {
       columns: 'Columns on an endless horizontal strip',
@@ -212,6 +340,7 @@ export const en = {
       overview: 'Overview of every workspace, filtered by typing',
       livePreviews: 'Live window previews in the overview',
       shortcuts: 'A shortcut for every action, all rebindable',
+      cheatSheet: 'Every shortcut on one page',
       clashWarnings: 'Warnings for shortcuts that clash',
       swipe: 'Three-finger swipe along the strip',
       mouseWheel: 'Mouse wheel along the strip',
@@ -227,6 +356,16 @@ export const en = {
       startAtLogin: 'Start at login',
       autoUpdates: 'Automatic updates',
       runAsAdmin: 'Manage apps running as administrator',
+      resetGlide: 'Reset Glide without quitting',
+      settingsSearch: 'Search settings',
+      reportProblem: 'Report a Problem, with the log ready to attach',
+      languages: 'In eight languages, What’s New included',
+      topBar: 'A bar on each monitor: workspaces, the columns map, the app in front',
+      barStats: 'CPU, memory, GPU, disk, network, volume and battery, with the busiest apps',
+      barMedia: 'What’s playing, click to pause',
+      barClaude: 'Claude plan limits and today’s usage',
+      barDevices: 'Microphone and camera in use, Bluetooth devices and their battery',
+      barCalendar: 'Next event, and the month under the clock',
     } satisfies Record<FeatureId, string>,
     notes: {
       tiledLayout:
@@ -236,6 +375,7 @@ export const en = {
       livePreviews: 'On Mac, with the Screen Recording permission; app icons without it.',
       systemShortcuts: 'On Mac, Glide’s ⌃⌥ shortcuts don’t clash with macOS.',
       runAsAdmin: 'Windows only: restart Glide as administrator.',
+      topBar: 'On Mac, the menu bar shows the workspaces in use until the bar arrives.',
     } satisfies Record<NotedFeatureId, string>,
   },
 
@@ -275,6 +415,11 @@ export const en = {
         title: 'Permissions on Mac',
         body: 'Glide needs the Accessibility permission to read window positions and move, resize and focus windows. Screen Recording is optional and only draws window previews in the overview; the images never leave your Mac.',
       },
+    },
+    topBar: {
+      title: 'The top bar on Windows',
+      bodyHtml:
+        'The bar’s items show only what you turn on. Claude usage reads Claude Code’s sign-in on your PC and sends it only to Anthropic, to ask for your plan’s usage, under Anthropic’s own privacy policy; Glide never renews it, and Claude Code’s logs, which give today’s tokens, stay on your PC. Calendar links you paste are fetched from their own address. Everything else (the calendars of accounts in Windows, what’s playing, Bluetooth, the microphone and camera, CPU and the rest) is read from Windows and stays on your PC.',
     },
     website: {
       title: 'This website',

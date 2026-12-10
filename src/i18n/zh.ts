@@ -8,8 +8,16 @@ export const zh: Messages = {
   },
   header: {
     mainNav: '主导航',
-    download: '下载',
-    platforms: 'Mac 和 Windows',
+    sections: {
+      glide: "Glide",
+      new: "顶部栏",
+      tiling: "平铺",
+      keys: "快捷键",
+      download: "下载",
+      platforms: "Mac 和 Windows",
+    },
+    jump: "按 1 到 6 跳到这里",
+    darkTheme: "深色主题",
     source: '源代码',
     // Label of the language picker; the language names themselves are never translated.
     language: '语言',
@@ -29,6 +37,7 @@ export const zh: Messages = {
       lede: 'Glide 把每个窗口放进无限延伸的横向条带上的一列，让你用键盘或触控板在窗口间穿梭。也可以把工作区切换为平铺，让所有窗口都显示在屏幕上。适用于 Mac 和 Windows。',
       download: '免费下载',
       meta: '开源，MIT 许可证。滚动灵感来自 niri 和 PaperWM，螺旋平铺则类似 dwindle 布局。',
+      badge: "Windows 新功能：每台显示器一条栏",
     },
     how: {
       title: '工作原理',
@@ -73,6 +82,53 @@ export const zh: Messages = {
         },
       ],
     },
+    fresh: {
+      eyebrow: "Windows 新功能",
+      title: "每台显示器一条栏",
+      lede: "Glide for Windows 现在有了自己的顶部栏：左边是你所在的位置，中间是前台应用，右边是你想留意的一切。把指针悬停在任何项目上可以看到更多。",
+      setupHtml: "在“设置 › 顶部栏”中打开，或按 <kbd>{winBar}</kbd>。可以选择显示的项目及其顺序、栏的位置、大小和颜色，以及哪些显示器显示它。窗口会在它旁边平铺，全屏应用出现时它会让开。",
+      mac: "即将登陆 Glide for Mac",
+      callouts: [
+        {
+          title: "你所在的位置",
+          body: "你的工作区、列的地图（屏幕上的列会高亮）、窗口图标和布局。点击任意一个即可前往。",
+        },
+        {
+          title: "前台应用",
+          body: "使用 Windows 显示的名称：是“终端”，而不是“Windows Terminal Host”。",
+        },
+        {
+          title: "你选择的内容",
+          body: "正在播放的内容、Claude 用量、CPU、内存、GPU、磁盘、网络、蓝牙、音量、电池、麦克风和摄像头、下一个日程和时钟。",
+        },
+      ],
+      items: [
+        {
+          title: "你的 Claude 限额",
+          bodyHtml: "只要电脑上的 Claude Code 已登录，两条小进度条就会显示你已用掉多少 5 小时限额和每周限额。悬停可查看各自的重置时间和今天的 token 数。",
+        },
+        {
+          title: "你的下一场会议",
+          bodyHtml: "来自 Windows 中的账户或你粘贴的任何日历链接，显示正在进行或即将开始的日程，以及距开始还有多久。点击即可加入。时钟卡片会显示整月日历。",
+        },
+        {
+          title: "麦克风、摄像头、蓝牙",
+          bodyHtml: "有应用正在使用麦克风或摄像头时会显示琥珀色图标，并告诉你是哪个应用。蓝牙设备会显示电量，电量低时变为琥珀色。",
+        },
+        {
+          title: "哪个应用最忙",
+          bodyHtml: "悬停在 CPU 或内存上，用条形图查看占用最多的应用。点击数值可打开任务管理器、设置或日历。",
+        },
+        {
+          title: "无需退出即可重置",
+          bodyHtml: "按 <kbd>{winReset}</kbd>，或在通知区域菜单中选择“重置 Glide”，即可把每个窗口放回原位并重新启动快捷键，在出问题时使用。",
+        },
+        {
+          title: "搜索设置",
+          bodyHtml: "“设置”中的搜索框能在任何页面找到任何设置，Glide 的八种语言都支持。",
+        },
+      ],
+    },
     keyboard: {
       title: '为键盘而生',
       points: [
@@ -90,6 +146,23 @@ export const zh: Messages = {
           bodyHtml: '关闭或退出 Glide 后，所有窗口都会回到屏幕上。即使 Glide 崩溃，看门狗程序也会做同样的事。',
         },
       ],
+      sheet: {
+        caption: "默认快捷键。可以在“设置”中更改任何一个。",
+        action: "操作",
+        notYet: "暂不支持",
+        actions: {
+          focus: "聚焦左侧或右侧的列",
+          move: "移动列",
+          workspace: "前往工作区 1 到 9",
+          send: "把窗口发送到工作区",
+          width: "切换宽度：⅓、½、⅔",
+          tiled: "在滚动和平铺之间切换",
+          zoom: "全宽，平铺时为全屏",
+          overview: "所有工作区的概览",
+          bar: "显示或隐藏顶部栏",
+          cheat: "在一页上查看所有快捷键",
+        },
+      },
     },
     downloadTitle: '下载',
     platformsTitle: 'Mac 和 Windows',
@@ -107,23 +180,63 @@ export const zh: Messages = {
             '请在对应平台的仓库中提交 issue：<a href="{macIssues}">Mac</a> 或 <a href="{windowsIssues}">Windows</a>。',
         },
         {
-          title: '数据不会离开你的电脑',
+          title: "无账户，无跟踪",
           bodyHtml:
-            '没有账户、数据分析或跟踪。Glide 只会向 GitHub 查询是否有新版本。<a href="{privacy}">隐私政策</a>',
+            "Glide 会向 GitHub 询问是否有新版本，而你打开的顶部栏项目只与各自的服务通信，比如 Claude 用量只与 Anthropic 通信。我们收不到任何东西。<a href=\"{privacy}\">隐私政策</a>",
         },
       ],
     },
   },
 
   strip: {
-    label: '横向条带上的窗口列，在屏幕下方滑动',
+    label: "装有 Glide 的桌面：水平条带上的一列列窗口。用左右方向键移动焦点，加按 Shift 可移动窗口。",
     swipe: '或用三指轻扫',
+    tryHtml: "在这里试试：<kbd>←</kbd> <kbd>→</kbd> 滑动，加按 <kbd>Shift</kbd> 带着窗口一起走。",
+    prev: "聚焦左边的窗口",
+    next: "聚焦右边的窗口",
+    apps: {
+      terminal: "终端",
+      editor: "编辑器",
+      notes: "备忘录",
+      music: "音乐",
+      browser: "浏览器",
+      chat: "聊天",
+      mail: "邮件",
+    },
   },
 
   tiled: {
     label: "以螺旋方式自动平铺的窗口：每个新窗口把最后一个图块一分为二",
     toggle: "滚动 ⇄ 平铺",
     columns: "2 列或 3 列",
+  },
+
+  bar: {
+    label: "Glide 的顶部栏：工作区、列的地图、前台应用、正在播放的内容、Claude 用量、CPU、内存、网络、正在使用的麦克风、蓝牙、下一个日程和时钟",
+    playing: "雨天钢琴曲",
+    event: "设计评审",
+    eventIn: "12 分钟后",
+    laterToday: "今天稍后",
+    openCalendar: "点击打开日历。",
+    claudePlan: "Claude Max 套餐",
+    fiveHour: "5 小时限额",
+    weekly: "每周限额",
+    used5h: "已用 42%",
+    usedWeek: "已用 18%",
+    resets5h: "2 小时 10 分钟后重置 · 12:00",
+    resetsWeek: "3 天 23 小时后重置 · 周一 9:00",
+    todayInClaude: "今天的 Claude Code",
+    tokensInOut: "输入 1.2M 个 token，输出 310k",
+    sessions: "6 个会话",
+    busiest: "占用最多的应用：",
+    openTaskManager: "点击打开任务管理器。",
+    micInUse: "浏览器 正在使用麦克风",
+    headphones: "耳机",
+    openBluetooth: "点击打开蓝牙设置。",
+    today: "今天",
+    tomorrow: "明天",
+    todayEvents: ["设计评审", "团队午餐"],
+    tomorrowEvents: ["版本规划"],
   },
 
   downloads: {
@@ -142,6 +255,7 @@ export const zh: Messages = {
     caption:
       'Mac 版和 Windows 版 Glide 共用同一个引擎和同样的快捷键（Mac 上是 {macMod}，Windows 上是 {winKey}）。下表列出了两者目前各自支持的功能。',
     feature: '功能',
+    onlyDiff: "只看差异",
     status: {
       yes: '支持',
       partial: '部分支持',
@@ -157,6 +271,7 @@ export const zh: Messages = {
       input: '输入',
       appearance: '外观',
       behavior: '行为',
+      topBar: "顶部栏",
     },
     names: {
       columns: '无限延伸的横向条带上的列',
@@ -177,6 +292,7 @@ export const zh: Messages = {
       overview: '所有工作区的概览，输入文字即可筛选',
       livePreviews: '概览中的实时窗口预览',
       shortcuts: '每个操作都有快捷键，且均可重新设定',
+      cheatSheet: "在一页上查看所有快捷键",
       clashWarnings: '快捷键冲突提示',
       swipe: '三指轻扫沿条带滑动',
       mouseWheel: '用鼠标滚轮沿条带滑动',
@@ -192,6 +308,16 @@ export const zh: Messages = {
       startAtLogin: '登录时启动',
       autoUpdates: '自动更新',
       runAsAdmin: '管理以管理员身份运行的 App',
+      resetGlide: "无需退出即可重置 Glide",
+      settingsSearch: "搜索设置",
+      reportProblem: "报告问题，日志已备好可附上",
+      languages: "支持八种语言，包括新功能介绍",
+      topBar: "每台显示器一条栏：工作区、列的地图、前台应用",
+      barStats: "CPU、内存、GPU、磁盘、网络、音量和电池，以及占用最多的应用",
+      barMedia: "正在播放的内容，点击即可暂停",
+      barClaude: "Claude 套餐限额和今天的用量",
+      barDevices: "正在使用的麦克风和摄像头、蓝牙设备及其电量",
+      barCalendar: "下一个日程，以及时钟下的月历",
     },
     notes: {
       tiledLayout:
@@ -201,6 +327,7 @@ export const zh: Messages = {
       livePreviews: '在 Mac 上需要屏幕录制权限；没有该权限时显示 App 图标。',
       systemShortcuts: '在 Mac 上，Glide 的 ⌃⌥ 快捷键不会与 macOS 冲突。',
       runAsAdmin: '仅限 Windows：以管理员身份重新启动 Glide。',
+      topBar: "在 Mac 上，顶部栏推出之前由菜单栏显示正在使用的工作区。",
     },
   },
 
@@ -240,6 +367,11 @@ export const zh: Messages = {
         title: 'Mac 上的权限',
         body: 'Glide 需要辅助功能权限，以读取窗口位置，并移动窗口、调整窗口大小和让窗口获得焦点。屏幕录制权限是可选的，仅用于在概览中绘制窗口预览；这些图像不会离开你的 Mac。',
       },
+    },
+    topBar: {
+      title: "Windows 上的顶部栏",
+      bodyHtml:
+        "栏中的项目只显示你打开的内容。Claude 用量会读取你电脑上 Claude Code 的登录信息，并只发送给 Anthropic，用来查询你套餐的用量，该请求受 Anthropic 自己的隐私政策约束；Glide 从不续期该登录，而提供今天 token 数的 Claude Code 日志始终留在你的电脑上。你粘贴的日历链接会从其自身地址获取。其他一切（Windows 中账户的日历、正在播放的内容、蓝牙、麦克风和摄像头、CPU 等）都从 Windows 读取，并留在你的电脑上。",
     },
     website: {
       title: '本网站',

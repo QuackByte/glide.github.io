@@ -1,0 +1,199 @@
+---
+// Glide for Windows' top bar (dark theme), drawn after the real one in 0.13: the same items in
+// the same order and sizes, Windows-style outline icons, and the cards it shows on hover, in the
+// app's own wording (the `bar` messages). The figures, events and track are made up.
+import { messages, languages, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = messages[lang].bar;
+const apps = messages[lang].strip.apps;
+const locale = languages[lang].dateLocale;
+
+// Figures as Windows writes them in this language: "12%", "12 %"…
+const pct = (v: number) => new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 }).format(v / 100);
+const time = (h: number, m: number) => new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(new Date(2026, 0, 1, h, m));
+const compact = (v: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(v);
+
+// The clock card's month, for the build date; the script below redraws it for today.
+const now = new Date();
+const weekdays = Array.from({ length: 7 }, (_, i) =>
+  new Intl.DateTimeFormat(locale, { weekday: 'narrow' }).format(new Date(Date.UTC(2024, 0, 1 + i))),
+);
+const lead = (new Date(now.getFullYear(), now.getMonth(), 1).getDay() + 6) % 7; // Monday first
+const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+const longDate = new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(now);
+const busiest = [
+  { name: apps.browser, share: 7.8 },
+  { name: apps.editor, share: 3.1 },
+  { name: apps.music, share: 1.2 },
+];
+
+// Outline icons in the spirit of Segoe Fluent Icons (which can't be served here), 16×16.
+const icon = {
+  music: '<path d="M6 12.5V3.2l7-1.4v9.2"/><circle cx="4.3" cy="12.5" r="1.8"/><circle cx="11.3" cy="11" r="1.8"/>',
+  cpu: '<rect x="3.5" y="3.5" width="9" height="9" rx="1"/><path d="M6 1v2.5M8 1v2.5M10 1v2.5M6 12.5V15M8 12.5V15M10 12.5V15M1 6h2.5M1 8h2.5M1 10h2.5M12.5 6H15M12.5 8H15M12.5 10H15"/>',
+  memory: '<rect x="1.5" y="4" width="13" height="6.5" rx="1"/><path d="M4 10.5V12M6.5 10.5V12M9.5 10.5V12M12 10.5V12M4 6.3v2M6.5 6.3v2M9.5 6.3v2M12 6.3v2"/>',
+  gpu: '<rect x="1.5" y="4" width="13" height="7.5" rx="1"/><circle cx="10.5" cy="7.75" r="2"/><path d="M4 6.5h2.5M4 9h2.5M3 11.5V13"/>',
+  disk: '<rect x="1.5" y="6" width="13" height="4.5" rx="1.5"/><path d="M11.5 8.25h.5"/>',
+  network: '<rect x="1.5" y="2.5" width="10" height="7.5" rx="1"/><path d="M6.5 10v3M4 13h5M13.5 5v8.5M12 5h3"/>',
+  bluetooth: '<path d="m4.5 5 7 6-3.5 3V2l3.5 3-7 6"/>',
+  volume: '<path d="M2 6h2.5L8 3v10l-3.5-3H2z"/><path d="M10.5 5.5a3.5 3.5 0 0 1 0 5"/>',
+  battery: '<rect x="1.5" y="4.5" width="12" height="7" rx="1.5"/><path d="M15 7v2"/><rect x="3" y="6" width="9" height="4" rx=".5" fill="currentColor" stroke="none"/>',
+  mic: '<rect x="5.5" y="1.5" width="5" height="8" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5V15"/>',
+  calendar: '<rect x="1.5" y="2.5" width="13" height="12" rx="1.5"/><path d="M1.5 6h13"/><path d="M5 9h.5M8 9h.5M11 9h.5M5 11.8h.5M8 11.8h.5" stroke-width="1.6"/>',
+};
+const svg = (name: keyof typeof icon) =>
+  `<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[name]}</svg>`;
+// Claude's mark, as the bar shows the Claude app's icon.
+const claude = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="#D97757" d="M8 1.2l1 4.6 3.8-2.8-2.8 3.8 4.6 1-4.6 1 2.8 3.8L9 9.8l-1 4.6-1-4.6-3.8 2.8 2.8-3.8-4.6-1 4.6-1L3.2 3l3.8 2.8z"/></svg>';
+---
+<div class="topbar-demo" role="group" aria-label={t.label}>
+  <div class="tb" data-topbar data-locale={locale}>
+    <div class="tb-start">
+      <span class="tb-spaces"><b>1</b><b class="is-on">2</b><b>3</b></span>
+      <span class="tb-map" data-pri="12"><i /><i class="is-lit" /><i class="is-focus" /><i /><i /></span>
+      <span class="tb-icons" data-pri="6"><i style="--c:#45d29f" /><i class="is-focus" style="--c:#5b8def" /><i style="--c:#ffd166" /><i style="--c:#5acbff" /></span>
+      <span class="tb-layout" data-pri="11"><i /><i /><i /></span>
+    </div>
+
+    <div class="tb-middle"><span>{apps.editor}</span></div>
+
+    <div class="tb-end">
+      <span class="tb-item" data-pri="7"><Fragment set:html={svg('music')} /><span class="tb-ellipsis">{t.playing}</span></span>
+
+      <span class="tb-item tb-claude" tabindex="0">
+        <Fragment set:html={claude} />
+        <span class="tb-mini"><i style="--v:.42" /></span><span>{pct(42)}</span>
+        <span class="tb-mini" data-pri="13"><i style="--v:.18" /></span><span data-pri="13">{pct(18)}</span>
+        <span class="tb-card">
+          <span class="tb-head"><Fragment set:html={claude} /><strong>{t.claudePlan}</strong></span>
+          <span class="tb-row tb-gap"><span class="tb-text">{t.fiveHour}</span><span>{t.used5h}</span></span>
+          <span class="tb-progress"><i style="--v:.42" /></span>
+          <span>{t.resets5h}</span>
+          <span class="tb-row tb-gap"><span class="tb-text">{t.weekly}</span><span>{t.usedWeek}</span></span>
+          <span class="tb-progress"><i style="--v:.18" /></span>
+          <span>{t.resetsWeek}</span>
+          <strong class="tb-gap-l">{t.todayInClaude}</strong>
+          <span>{t.tokensInOut}</span>
+          <span>{t.sessions}</span>
+        </span>
+      </span>
+
+      <span class="tb-item" data-pri="15" tabindex="0">
+        <Fragment set:html={svg('cpu')} /><span>{pct(12)}</span>
+        <span class="tb-card">
+          <span class="tb-head"><Fragment set:html={svg('cpu')} /><strong>CPU {pct(12)}</strong></span>
+          <span class="tb-gap">{t.busiest}</span>
+          {busiest.map((b) => (
+            <>
+              <span class="tb-row tb-gap"><span class="tb-text">{b.name}</span><span>{pct(b.share)}</span></span>
+              <span class="tb-progress"><i style={`--v:${b.share / 100}`} /></span>
+            </>
+          ))}
+          <span class="tb-gap-l">{t.openTaskManager}</span>
+        </span>
+      </span>
+
+      <span class="tb-item" data-pri="10"><Fragment set:html={svg('memory')} /><span>{pct(48)}</span></span>
+      <span class="tb-item" data-pri="1"><Fragment set:html={svg('gpu')} /><span>{pct(9)}</span></span>
+      <span class="tb-item" data-pri="2"><Fragment set:html={svg('disk')} /><span>{pct(23)}</span></span>
+      <span class="tb-item" data-pri="3"><Fragment set:html={svg('network')} /><span>↓{compact(2.4)}k ↑310</span></span>
+
+      <span class="tb-item" data-pri="8" tabindex="0">
+        <Fragment set:html={svg('bluetooth')} /><span>{t.headphones} {pct(80)}</span>
+        <span class="tb-card">
+          <span class="tb-head"><Fragment set:html={svg('bluetooth')} /><strong>Bluetooth</strong></span>
+          <span class="tb-row tb-gap"><span class="tb-text">{t.headphones}</span><span>{pct(80)}</span></span>
+          <span class="tb-progress"><i style="--v:.8" /></span>
+          <span class="tb-gap-l">{t.openBluetooth}</span>
+        </span>
+      </span>
+
+      <span class="tb-item" data-pri="4"><Fragment set:html={svg('volume')} /><span>{pct(31)}</span></span>
+      <span class="tb-item" data-pri="5"><Fragment set:html={svg('battery')} /><span>{pct(100)}</span></span>
+
+      <span class="tb-item tb-amber" tabindex="0">
+        <Fragment set:html={svg('mic')} />
+        <span class="tb-card tb-card--tip">{t.micInUse}</span>
+      </span>
+
+      <span class="tb-item" data-pri="9" tabindex="0">
+        <Fragment set:html={svg('calendar')} /><span class="tb-ellipsis">{t.event} · {t.eventIn}</span>
+        <span class="tb-card">
+          <span class="tb-head"><Fragment set:html={svg('calendar')} /><strong>{t.event}</strong></span>
+          <span>{time(9, 53)} – {time(10, 23)} · {t.eventIn}</span>
+          <strong class="tb-gap-l">{t.laterToday}</strong>
+          <span class="tb-row"><span class="tb-text">{t.todayEvents[1]}</span><span>{time(13, 0)}</span></span>
+          <span class="tb-gap-l">{t.openCalendar}</span>
+        </span>
+      </span>
+
+      <span class="tb-item tb-clock" tabindex="0">
+        <span><span data-tb-day data-pri="14">{new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short' }).format(now)} </span><span data-tb-time>{time(9, 41)}</span></span>
+        <span class="tb-card tb-card--cal">
+          <strong class="tb-date" data-cal-title>{longDate}</strong>
+          <span class="tb-cal" data-cal>
+            {weekdays.map((d) => <b>{d}</b>)}
+            {Array.from({ length: lead }, () => <span />)}
+            {Array.from({ length: days }, (_, i) => (
+              <span class:list={{ 'is-today': i + 1 === now.getDate(), 'is-past': i + 1 < now.getDate() }}>{i + 1}</span>
+            ))}
+          </span>
+          <strong class="tb-gap-l">{t.today}</strong>
+          <span class="tb-row"><span class="tb-text">{t.todayEvents[0]}</span><span>{time(9, 53)}</span></span>
+          <span class="tb-row"><span class="tb-text">{t.todayEvents[1]}</span><span>{time(13, 0)}</span></span>
+          <strong class="tb-gap-l">{t.tomorrow}</strong>
+          <span class="tb-row"><span class="tb-text">{t.tomorrowEvents[0]}</span><span>{time(11, 30)}</span></span>
+          <span class="tb-gap-l">{t.openCalendar}</span>
+        </span>
+      </span>
+    </div>
+  </div>
+  <div class="tb-desk" aria-hidden="true"><i /><i class="is-focus" /><i /></div>
+</div>
+
+<script>
+  // The clock and its card, for today and in the page's language.
+  for (const bar of document.querySelectorAll<HTMLElement>('[data-topbar]')) {
+    const locale = bar.dataset.locale;
+    const dayEl = bar.querySelector<HTMLElement>('[data-tb-day]')!;
+    const timeEl = bar.querySelector<HTMLElement>('[data-tb-time]')!;
+    const day = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short' });
+    const time = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' });
+    const tick = () => { const now = new Date(); dayEl.textContent = `${day.format(now)} `; timeEl.textContent = time.format(now); };
+    tick();
+    setInterval(tick, 15_000);
+
+    const now = new Date();
+    const cal = bar.querySelector<HTMLElement>('[data-cal]')!;
+    const heads = [...cal.querySelectorAll('b')].map((b) => b.outerHTML).join('');
+    const lead = (new Date(now.getFullYear(), now.getMonth(), 1).getDay() + 6) % 7;
+    const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    let html = heads + '<span></span>'.repeat(lead);
+    for (let d = 1; d <= days; d++) {
+      const cls = d === now.getDate() ? ' class="is-today"' : d < now.getDate() ? ' class="is-past"' : '';
+      html += `<span${cls}>${d}</span>`;
+    }
+    cal.innerHTML = html;
+    bar.querySelector<HTMLElement>('[data-cal-title]')!.textContent = new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(now);
+
+    // Like a narrow screen, drop items until the bar fits, least telling first (GPU, disk,
+    // network…), whatever the language's word lengths.
+    const start = bar.querySelector<HTMLElement>('.tb-start')!;
+    const end = bar.querySelector<HTMLElement>('.tb-end')!;
+    const optional = [...bar.querySelectorAll<HTMLElement>('[data-pri]')].sort((a, b) => Number(a.dataset.pri) - Number(b.dataset.pri));
+    const width = (el: HTMLElement) => [...el.children].reduce((sum, c) => sum + (c as HTMLElement).offsetWidth, 0) + parseFloat(getComputedStyle(el).columnGap || '0') * Math.max(0, el.children.length - 1);
+    const fit = () => {
+      optional.forEach((el) => { el.hidden = false; });
+      // Padding, and room for the app's name where the bar is wide enough to show it.
+      const room = () => bar.clientWidth - 8 - (bar.clientWidth > 640 ? 80 : 0);
+      for (const el of optional) {
+        if (width(start) + width(end) <= room()) break;
+        el.hidden = true;
+      }
+    };
+    new ResizeObserver(fit).observe(bar);
+    document.fonts?.ready.then(fit);
+  }
+</script>

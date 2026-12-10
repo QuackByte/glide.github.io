@@ -64,6 +64,7 @@ export const groups = [
       { id: 'clashWarnings', mac: 'yes', windows: 'yes' },
       { id: 'swipe', mac: 'yes', windows: 'yes' },
       { id: 'mouseWheel', mac: 'yes', windows: 'yes' },
+      { id: 'cheatSheet', mac: 'yes', windows: 'yes' },
       { id: 'systemShortcuts', mac: 'na', windows: 'yes', note: true },
     ],
   },
@@ -86,6 +87,22 @@ export const groups = [
       { id: 'startAtLogin', mac: 'yes', windows: 'yes' },
       { id: 'autoUpdates', mac: 'yes', windows: 'yes' },
       { id: 'runAsAdmin', mac: 'na', windows: 'yes', note: true },
+      { id: 'resetGlide', mac: 'planned', windows: 'yes' },
+      { id: 'settingsSearch', mac: 'planned', windows: 'yes' },
+      { id: 'reportProblem', mac: 'yes', windows: 'yes' },
+      { id: 'languages', mac: 'yes', windows: 'yes' },
+    ],
+  },
+  {
+    // New on Windows in 0.12 and 0.13; coming to Mac.
+    id: 'topBar',
+    features: [
+      { id: 'topBar', mac: 'planned', windows: 'yes', note: true },
+      { id: 'barStats', mac: 'planned', windows: 'yes' },
+      { id: 'barMedia', mac: 'planned', windows: 'yes' },
+      { id: 'barClaude', mac: 'planned', windows: 'yes' },
+      { id: 'barDevices', mac: 'planned', windows: 'yes' },
+      { id: 'barCalendar', mac: 'planned', windows: 'yes' },
     ],
   },
 ] as const satisfies readonly GroupDef[];

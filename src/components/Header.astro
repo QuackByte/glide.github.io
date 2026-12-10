@@ -1,42 +1,150 @@
 ---
+// The site's header is a copy of Glide's top bar: the sections are workspaces (1 to 6, and the
+// number keys jump to them, as Win+1…6 would), the middle shows the section in front, and the
+// right has the theme toggle, the language picker and a clock.
 import { repos, github } from '../config';
 import { href, asset, messages, langs, languages, type Lang, type Route } from '../i18n';
+import { sections } from '../data/sections';
 
 interface Props { lang: Lang; route: Route }
 const { lang, route } = Astro.props;
 const t = messages[lang].header;
+const onHome = route === 'home';
 ---
 <header class="site-header">
-  <a class="brand" href={href('home', lang)}>
-    <img src={asset('app-icon.svg')} alt="" width="36" height="36" />
-    <span>Glide</span>
-  </a>
-  <div class="header-end">
-    <nav aria-label={t.mainNav}>
-      <a href={href('home', lang, '#download')}>{t.download}</a>
-      <a href={href('home', lang, '#platforms')}>{t.platforms}</a>
-      <a href={github(repos.mac)}>{t.source}</a>
-    </nav>
-    <details class="lang-switch">
-      <summary aria-label={`${t.language}: ${languages[lang].name}`}>
-        <svg class="lang-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
-          <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" />
-        </svg>
-        <span lang={languages[lang].htmlLang}>{languages[lang].name}</span>
-      </summary>
-      <ul>
-        {langs.map((l) => (
-          <li>
-            <a
-              href={href(route, l)}
-              hreflang={languages[l].htmlLang}
-              lang={languages[l].htmlLang}
-              aria-current={l === lang ? 'true' : undefined}
-            >{languages[l].name}</a>
-          </li>
+  <div class="bar">
+    <div class="bar-start">
+      <a class="brand" href={href('home', lang)} aria-label="Glide">
+        <img src={asset('app-icon.svg')} alt="" width="26" height="26" />
+      </a>
+      <nav class="spaces" aria-label={t.mainNav}>
+        {sections.map((id, i) => (
+          <a
+            class="space"
+            href={href('home', lang, `#${id}`)}
+            data-space={id}
+            title={t.jump}
+            aria-current={onHome && i === 0 ? 'location' : undefined}
+          >
+            <span class="space-num" aria-hidden="true">{i + 1}</span>
+            <span class="space-name">{t.sections[id]}</span>
+          </a>
         ))}
-      </ul>
-    </details>
+      </nav>
+    </div>
+    <p class="bar-middle" aria-hidden="true">
+      <span class="bar-app-icon"></span>
+      <span data-front>{onHome ? t.sections.glide : 'Glide'}</span>
+    </p>
+    <div class="bar-end">
+      <a class="bar-item bar-github" href={github(repos.mac)}>
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+        <span class="bar-label">{t.source}</span>
+      </a>
+      <button class="bar-item theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label={t.darkTheme} title={t.darkTheme}>
+        <svg class="moon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
+        <svg class="sun" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+      </button>
+      <details class="lang-switch">
+        <summary class="bar-item" aria-label={`${t.language}: ${languages[lang].name}`}>
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+          <span class="bar-label" lang={languages[lang].htmlLang}>{languages[lang].name}</span>
+        </summary>
+        <ul>
+          {langs.map((l) => (
+            <li>
+              <a
+                href={href(route, l)}
+                hreflang={languages[l].htmlLang}
+                lang={languages[l].htmlLang}
+                aria-current={l === lang ? 'true' : undefined}
+              >{languages[l].name}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <time class="bar-item bar-clock" data-clock data-locale={languages[lang].dateLocale} aria-hidden="true"></time>
+    </div>
   </div>
 </header>
+
+<script>
+  import { sections } from '../data/sections';
+
+  // The clock, in the page's language.
+  const clock = document.querySelector<HTMLElement>('[data-clock]');
+  if (clock) {
+    const format = new Intl.DateTimeFormat(clock.dataset.locale, { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+    const tick = () => { clock.textContent = format.format(new Date()); };
+    tick();
+    setInterval(tick, 15_000);
+  }
+
+  // Light or dark: the system's until the toggle picks one, then that one (and remembered).
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  if (toggle) {
+    const root = document.documentElement;
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
+    const sync = () => toggle.setAttribute('aria-pressed', String(isDark()));
+    toggle.addEventListener('click', () => {
+      const theme = isDark() ? 'light' : 'dark';
+      // Back to following the system when the pick matches it.
+      if ((theme === 'dark') === system.matches) delete root.dataset.theme;
+      else root.dataset.theme = theme;
+      try {
+        if (root.dataset.theme) localStorage.setItem('theme', theme);
+        else localStorage.removeItem('theme');
+      } catch {}
+      sync();
+    });
+    system.addEventListener('change', sync);
+    sync();
+  }
+
+  const spaces = [...document.querySelectorAll<HTMLAnchorElement>('[data-space]')];
+  const front = document.querySelector<HTMLElement>('[data-front]');
+  const targets = sections.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+
+  if (targets.length) {
+    // Light up the section in view, like the active workspace.
+    const show = (id: string) => {
+      for (const space of spaces) {
+        const on = space.dataset.space === id;
+        if (on) space.setAttribute('aria-current', 'location');
+        else space.removeAttribute('aria-current');
+        if (on && front) front.textContent = space.querySelector('.space-name')!.textContent;
+      }
+    };
+    // The last section whose top has crossed the upper third of the screen is in front; at the
+    // very bottom, the last one.
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const line = innerHeight * 0.35;
+      let current = targets[0].id;
+      for (const el of targets) if (el.getBoundingClientRect().top <= line) current = el.id;
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = targets[targets.length - 1].id;
+      show(current);
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+
+    // 1…6 jump to the sections, as Win+1…6 switch workspaces.
+    document.addEventListener('keydown', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.isComposing) return;
+      const el = event.target as HTMLElement;
+      if (el.closest('input, textarea, select, [contenteditable]')) return;
+      const n = Number(event.key);
+      if (!Number.isInteger(n) || n < 1 || n > targets.length) return;
+      event.preventDefault();
+      const target = targets[n - 1];
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', `#${target.id}`);
+    });
+  }
+</script>

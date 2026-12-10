@@ -1,0 +1,38 @@
+---
+// A few of the default shortcuts on both platforms, as a cheat sheet.
+import { messages, tokens, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = messages[lang].home.keyboard.sheet;
+const { ctrl } = tokens(lang);
+
+type Row = { id: keyof typeof t.actions; mac: string | null; win: string };
+const rows: Row[] = [
+  { id: 'focus', mac: '⌃⌥← →', win: 'Win+← →' },
+  { id: 'move', mac: '⌃⌥⇧← →', win: 'Win+Shift+← →' },
+  { id: 'workspace', mac: '⌃⌥1…9', win: 'Win+1…9' },
+  { id: 'send', mac: '⌃⌥⇧1…9', win: 'Win+Shift+1…9' },
+  { id: 'width', mac: '⌃⌥R', win: `Win+${ctrl}+R` },
+  { id: 'tiled', mac: '⌃⌥T', win: `Win+${ctrl}+T` },
+  { id: 'zoom', mac: '⌃⌥F', win: `Win+${ctrl}+F` },
+  { id: 'overview', mac: '⌃⌥O', win: 'Win+Tab' },
+  { id: 'bar', mac: null, win: `Win+${ctrl}+B` },
+  { id: 'cheat', mac: '⌃⌥/', win: `Win+${ctrl}+/` },
+];
+---
+<div class="sheet">
+  <table>
+    <caption>{t.caption}</caption>
+    <thead><tr><th scope="col">{t.action}</th><th scope="col">Mac</th><th scope="col">Windows</th></tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row">{t.actions[r.id]}</th>
+          <td>{r.mac ? <kbd>{r.mac}</kbd> : <span class="sheet-none">{t.notYet}</span>}</td>
+          <td><kbd>{r.win}</kbd></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

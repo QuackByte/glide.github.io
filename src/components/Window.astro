@@ -1,0 +1,28 @@
+---
+// One made-up app window for the demos: a title bar and a sketch of what the app shows.
+interface Props {
+  kind: 'terminal' | 'editor' | 'notes' | 'music' | 'browser' | 'chat' | 'mail';
+  title: string;
+}
+const { kind, title } = Astro.props;
+// Line lengths, in percent, so each sketch looks like something without being anything.
+const lines: Record<Props['kind'], number[]> = {
+  terminal: [42, 68, 30, 74, 55, 22],
+  editor: [36, 58, 64, 28, 70, 46, 52, 30],
+  notes: [80, 64, 72],
+  music: [],
+  browser: [70, 54, 62],
+  chat: [58, 40, 66],
+  mail: [72, 48, 60, 38],
+};
+---
+<div class={`win win--${kind}`}>
+  <div class="win-head"><i class="win-icon" /><span class="win-title">{title}</span></div>
+  <div class="win-body" aria-hidden="true">
+    {kind === 'browser' && <i class="win-url" />}
+    {kind === 'browser' && <i class="win-hero" />}
+    {kind === 'music' && <><i class="win-art" /><i class="win-progress" /></>}
+    {kind === 'chat' && <><i class="win-bubble" /><i class="win-bubble win-bubble--me" /></>}
+    {lines[kind].map((w, i) => <i class="win-line" style={`width:${w}%;--i:${i}`} />)}
+  </div>
+</div>
